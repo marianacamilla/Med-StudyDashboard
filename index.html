@@ -245,7 +245,8 @@
     <!-- Main Content Column -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Top Utility Bar (PC + Mobile) -->
-      <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E6D8CE] px-4 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+      <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E6D8CE] px-4 sm:px-6 lg:px-8 py-2.5">
+        <div class="max-w-5xl mx-auto w-full flex items-center justify-between gap-2">
         <button onclick="navigate('home')" class="flex items-center gap-2 text-left min-w-0">
           <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#EFE5DC] to-[#E9F2EC] border border-[#D6C1B4] flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
@@ -273,10 +274,11 @@
             <span id="mobileTimerMini">Focus</span>
           </button>
         </div>
+        </div>
       </header>
 
       <!-- Dynamic Main View Container -->
-      <main id="mainContent" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 lg:py-8 lg:pb-28">
+      <main id="mainContent" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 lg:py-8 lg:pb-28">
         <!-- View content rendered dynamically -->
       </main>
 
@@ -11846,7 +11848,7 @@ window.UFMG_QUESTIONS_MOF057 = [
               <p class="text-xs text-[#A47E67] mt-1">Ative uma disciplina em <strong>Matérias</strong> ou no <strong>Medical Archive</strong>.</p>
             </div>
           ` : `
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               ${activeCourses.map(c => {
                 const cTopics = (state.topics || []).filter(t => t.subject === c.id);
                 const cProg = cTopics.length > 0 ? getTopicsCriteriaProgress(cTopics) : null;
@@ -11909,8 +11911,8 @@ window.UFMG_QUESTIONS_MOF057 = [
         <div class="space-y-6 animate-view">
           <!-- 1. HERO SECTION -->
           <section class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] overflow-hidden shadow-soft">
-            <div class="relative h-40 sm:h-52 w-full bg-[#EFE5DC] overflow-hidden">
-              <img src="${esc(coverSrc || './cover-bambi.png')}" alt="Capa Bambi" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />
+            <div class="relative h-48 sm:h-60 lg:h-72 w-full bg-[#EFE5DC] overflow-hidden">
+              <img src="${esc(coverSrc || './cover-bambi.png')}" alt="Capa Bambi" class="w-full h-full object-cover object-bottom" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />
               <div style="display:none" class="w-full h-full">${defaultHeroCoverSVG()}</div>
               <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
                 <button onclick="openCoverModal()" class="px-3 py-1.5 rounded-full bg-[#FFFDFB]/90 backdrop-blur-sm border border-[#E6D8CE] text-xs font-medium text-[#8D5630] hover:bg-[#EFE5DC] shadow-sm transition flex items-center gap-1.5">
@@ -11941,9 +11943,9 @@ window.UFMG_QUESTIONS_MOF057 = [
           <!-- 2. MATÉRIAS ATIVAS DO MOMENTO -->
           ${renderHomeActiveCoursesSection()}
 
-          <!-- 3. STUDY TIMER + MINI CALENDÁRIO -->
-          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div class="lg:col-span-5">
+          <!-- 3. STUDY TIMER + MINI CALENDÁRIO (SIMÉTRICO 50/50) -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+            <div>
               <!-- Study Timer Livre -->
               <div class="bg-gradient-to-b from-[#F5ECE5] to-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-6 shadow-soft h-full flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-3">
@@ -11973,7 +11975,7 @@ window.UFMG_QUESTIONS_MOF057 = [
               </div>
             </div>
 
-            <div class="lg:col-span-7">
+            <div>
               <div class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-6 shadow-soft h-full">
                 ${renderMiniCalendar()}
               </div>
@@ -17258,7 +17260,7 @@ window.UFMG_QUESTIONS_MOF057 = [
 
           <form onsubmit="saveWeeklyReview(event, '${selWeek}')" class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-6 shadow-soft space-y-4">
             <h3 class="font-serif text-2xl font-bold text-[#61301A]">Reflexão Pessoal da Semana (${selWeek})</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label class="block text-xs font-semibold text-[#2B4C38] mb-1">1. O que funcionou bem?</label>
                 <textarea name="workedWell" rows="3" required class="w-full px-3.5 py-2 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs focus:outline-none focus:border-[#B7CEBF]"></textarea>
@@ -17492,7 +17494,7 @@ window.UFMG_QUESTIONS_MOF057 = [
               <button onclick="openJournalModal()" class="mt-4 px-5 py-2 rounded-xl bg-[#8D5630] text-white text-xs font-semibold">Escrever primeira entrada</button>
             </div>
           ` : `
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               ${entries.map(j => {
                 const subj = SUBJECTS[j.subject] || SUBJECTS.GERAL;
                 return `
