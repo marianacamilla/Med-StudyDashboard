@@ -16224,18 +16224,51 @@ window.UFMG_QUESTIONS_MOF057 = [
        ========================================================================= */
     var perfFilter = { subject: 'ALL', period: 'week' }; // day | week | month | year
 
+    var diagPlanner = { subject: 'ALL', hoursPerWeek: 10, hoursPerTopic: 2 };
+
+    function applyDiagPlanner() {
+      const sEl = document.getElementById('diagSubjectSel');
+      const hEl = document.getElementById('diagHoursWeekInput');
+      const tEl = document.getElementById('diagHoursTopicInput');
+      if (sEl) diagPlanner.subject = sEl.value || 'ALL';
+      if (hEl) diagPlanner.hoursPerWeek = Math.max(1, Math.min(80, parseFloat(hEl.value) || 10));
+      if (tEl) diagPlanner.hoursPerTopic = Math.max(0.5, Math.min(20, parseFloat(tEl.value) || 2));
+      renderApp();
+    }
+
+    function copyAIDiagnosisPrompt() {
+      const activeCourses = (state.courses || []).filter(c => c.status === 'ativa').map(c => `${c.name} (${c.code || c.id})`);
+      const pool = (state.topics || []).filter(t => diagPlanner.subject === 'ALL' || t.subject === diagPlanner.subject);
+      const pending = pool.filter(t => !getTopicChecklistProgress(t).completed && t.mastery !== 'dominado');
+      const doneCount = pool.length - pending.length;
+      const totalHours = (pending.length * diagPlanner.hoursPerTopic).toFixed(1);
+      const weeks = (Number(totalHours) / Math.max(1, diagPlanner.hoursPerWeek)).toFixed(1);
+      const diffTopics = pending.filter(t => t.difficulties && t.difficulties.trim()).map(t => `- ${t.subject}: ${t.title} (${t.difficulties.trim()})`);
+      const prompt = [
+        `Sou estudante de Medicina (UFMG) e preciso organizar meu cronograma de estudos.`,
+        `Matérias ativas: ${activeCourses.join(', ') || 'IMA175, MOF057'}.`,
+        `Progresso nos tópicos: ${doneCount}/${pool.length} concluídos (${pending.length} restantes).`,
+        `Disponibilidade: ${diagPlanner.hoursPerWeek}h/semana, estimando ${diagPlanner.hoursPerTopic}h por tópico (~${totalHours}h totais, cerca de ${weeks} semanas).`,
+        diffTopics.length ? `Principais dificuldades registradas:\n${diffTopics.slice(0, 8).join('\n')}` : `Sem dificuldades registradas ainda.`,
+        `Próximos tópicos pendentes:\n${pending.slice(0, 15).map(t => `- [${t.subject}] ${t.title}`).join('\n')}${pending.length > 15 ? `\n... e mais ${pending.length - 15} tópico(s).` : ''}`,
+        `\nCom base nesses dados reais, monte uma distribuição prática semanal para eu finalizar os tópicos restantes no meu ritmo sem sobrecarga.`
+      ].join('\n');
+      navigator.clipboard?.writeText(prompt)
+        .then(() => showToast('Resumo copiado! Cole na sua IA favorita para gerar seu plano.', 'success'))
+        .catch(() => showToast('Não foi possível copiar automaticamente.', 'warning'));
+    }
+
     function computeAutomaticInsights() {
       const insights = [];
-      const today = todayISO();
 
       const overdue = getOverdueTasks();
       if (overdue.length > 0) {
         insights.push({
           level: 'atencao',
-          title: `${overdue.length} tarefa(s) pendente(s) de dias anteriores`,
-          desc: 'Redistribua esses conteúdos pelos próximos dias para manter sua meta diária leve sem acumular matéria.',
-          actionLabel: 'Reorganizar no Planner',
-          actionJs: "navigate('planner')",
+          title: `${overdue.length} tarefa(s) pendente(s) no calendário`,
+          desc: 'Redistribua esses conteúdos pelos próximos dias para manter sua rotina leve sem acumular matéria.',
+          actionLabel: 'Abrir Calendário',
+          actionJs: "navigate('planner', { plannerTab: 'calendar' })",
         });
       }
 
@@ -16248,41 +16281,27 @@ window.UFMG_QUESTIONS_MOF057 = [
           insights.push({
             level: 'critico',
             title: `Desequilíbrio: Anatomia recebeu apenas ${imaShare}% do tempo`,
-            desc: 'Você dedicou bem mais tempo a Biologia Celular Aplicada à Medicina. Vale equilibrar com blocos práticos de Anatomia (IMA175).',
-            actionLabel: 'Abrir Hub Anatomia',
+            desc: 'Você dedicou bem mais tempo a Biologia Celular. Vale equilibrar com blocos práticos de Anatomia (IMA175).',
+            actionLabel: 'Abrir Anatomia',
             actionJs: "openSubjectHub('IMA175')",
           });
         } else if (imaShare > 68) {
           insights.push({
             level: 'critico',
             title: `Desequilíbrio: Biologia Celular recebeu apenas ${100 - imaShare}% do tempo`,
-            desc: 'Reserve os próximos blocos para lâminas e tecidos de Biologia Celular Aplicada à Medicina (MOF057) para manter constância nas duas matérias.',
-            actionLabel: 'Abrir Hub Biologia Celular',
+            desc: 'Reserve os próximos blocos para lâminas e tecidos de Biologia Celular (MOF057) para manter constância.',
+            actionLabel: 'Abrir Biologia Celular',
             actionJs: "openSubjectHub('MOF057')",
           });
         } else {
           insights.push({
             level: 'forte',
-            title: `Excelente equilíbrio entre Anatomia (${imaShare}%) e Biologia Celular (${100 - imaShare}%)`,
-            desc: 'Sua distribuição de estudo entre as duas disciplinas do 1º período está bem balanceada.',
+            title: `Bom equilíbrio entre Anatomia (${imaShare}%) e Biologia Celular (${100 - imaShare}%)`,
+            desc: 'Sua distribuição de estudo entre as disciplinas ativas está bem balanceada.',
             actionLabel: '',
             actionJs: '',
           });
         }
-      }
-
-      const toReviewQs = state.questions.filter(q => q.status === 'revisar' || q.status === 'errei' || q.flaggedForReview);
-      if (toReviewQs.length > 0) {
-        const topicFreq = {};
-        toReviewQs.forEach(q => { topicFreq[q.topic] = (topicFreq[q.topic] || 0) + 1; });
-        const worstTopic = Object.entries(topicFreq).sort((a, b) => b[1] - a[1])[0];
-        insights.push({
-          level: 'critico',
-          title: `${toReviewQs.length} questão(ões) marcada(s) para revisão`,
-          desc: `Maior concentração de erro/dúvida em: ${worstTopic[0]} (${worstTopic[1]} questão(ões)). Revise o gabarito antes de avançar.`,
-          actionLabel: 'Revisar essas questões',
-          actionJs: "state.ui.qBankTab='ALL'; state.ui.qBankPage=1; questionFilters.status='revisao_flag'; questionFilters.week='ALL'; navigate('questions')",
-        });
       }
 
       const topicsWithDiff = state.topics.filter(t => t.difficulties && t.difficulties.trim().length > 0);
@@ -16290,20 +16309,9 @@ window.UFMG_QUESTIONS_MOF057 = [
         insights.push({
           level: 'atencao',
           title: `${topicsWithDiff.length} tópico(s) com dificuldades registradas`,
-          desc: `Destaque para "${topicsWithDiff[0].title}". Transforme essas dúvidas em flashcards curtos no Anki ou pratique com uma lista do Drive.`,
+          desc: `Destaque para "${topicsWithDiff[0].title}". Revise as listas do Drive ou pratique identificação no Laboratório.`,
           actionLabel: 'Ver tópico',
           actionJs: `openTopicDrawer('${topicsWithDiff[0].id}')`,
-        });
-      }
-
-      const ankiConsistency = getAnkiConsistencyStats();
-      if (!ankiConsistency.doneToday) {
-        insights.push({
-          level: 'dica',
-          title: `Meta diária do Anki pendente hoje (sequência atual: ${ankiConsistency.streak}d)`,
-          desc: `O Anki é sua única meta diária obrigatória. Conclua suas revisões vencidas sem precisar cumprir cota fixa de cartões.`,
-          actionLabel: 'Marcar Anki concluído',
-          actionJs: "toggleAnkiDailyDone()",
         });
       }
 
@@ -16329,11 +16337,11 @@ window.UFMG_QUESTIONS_MOF057 = [
         });
       }
 
-      if (state.focusSessions.length === 0 && state.ankiLogs.length === 0) {
+      if (state.focusSessions.length === 0) {
         insights.push({
           level: 'dica',
-          title: 'Comece registrando sua primeira sessão real',
-          desc: 'Conforme você usar o Temporizador, marcar o domínio dos tópicos e registrar o Anki, o sistema detectará automaticamente quais tecidos e sistemas merecem mais reforço.',
+          title: 'Comece registrando sua primeira sessão no Focus Room',
+          desc: 'Conforme você usar o Temporizador e marcar o domínio dos tópicos, o diagnóstico calculará seu ritmo real de estudo.',
           actionLabel: 'Ir p/ Focus Room',
           actionJs: "navigate('focus')",
         });
@@ -17101,14 +17109,71 @@ window.UFMG_QUESTIONS_MOF057 = [
             </div>
           </div>
 
-          <section class="bg-[#FFFFFF] border border-[#E8E3D9] rounded-[28px] p-5 shadow-soft space-y-3">
-            <div class="flex items-center justify-between">
+          <section class="bg-[#FFFFFF] border border-[#E8E3D9] rounded-[28px] p-5 shadow-soft space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-[10px] uppercase tracking-widest font-bold text-[#8D5630]">Diagnóstico Inteligente</p>
-                <h3 class="font-serif text-2xl font-bold text-[#61301A]">Pontos de Melhoria Detectados Automaticamente</h3>
+                <p class="text-[10px] uppercase tracking-widest font-bold text-[#8D5630]">Diagnóstico & Planejador de Ritmo</p>
+                <h3 class="font-serif text-2xl font-bold text-[#61301A]">Organização de Tempo & Ponte para IA</h3>
               </div>
-              <span class="text-xs text-[#A47E67]">${insights.length} análise(s) ativa(s)</span>
+              <button type="button" onclick="copyAIDiagnosisPrompt()" class="px-3.5 py-2 rounded-xl bg-[#2B4C38] text-white text-xs font-semibold hover:bg-[#1E3628] transition shadow-sm">✦ Copiar resumo p/ IA</button>
             </div>
+
+            ${(() => {
+              const pool = (state.topics || []).filter(t => diagPlanner.subject === 'ALL' || t.subject === diagPlanner.subject);
+              const pending = pool.filter(t => !getTopicChecklistProgress(t).completed && t.mastery !== 'dominado');
+              const totalHours = pending.length * diagPlanner.hoursPerTopic;
+              const weeks = totalHours / Math.max(1, diagPlanner.hoursPerWeek);
+              const days = Math.ceil(weeks * 7);
+              const estDate = addDaysISO(todayISO(), days);
+              const topicsPerWeek = diagPlanner.hoursPerWeek / Math.max(0.5, diagPlanner.hoursPerTopic);
+              return `
+                <div class="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE] space-y-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase text-[#A47E67] mb-1">Matéria</label>
+                      <select id="diagSubjectSel" onchange="applyDiagPlanner()" class="w-full px-3 py-2 rounded-xl bg-[#FFFDFB] border border-[#E6D8CE] font-semibold text-[#61301A]">
+                        <option value="ALL" ${diagPlanner.subject==='ALL'?'selected':''}>Todas (${state.topics.length} tópicos)</option>
+                        <option value="IMA175" ${diagPlanner.subject==='IMA175'?'selected':''}>Anatomia (IMA175)</option>
+                        <option value="MOF057" ${diagPlanner.subject==='MOF057'?'selected':''}>Biologia Celular (MOF057)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase text-[#A47E67] mb-1">Horas disponíveis / semana</label>
+                      <div class="flex items-center gap-1.5">
+                        <input id="diagHoursWeekInput" type="number" min="1" max="80" step="1" value="${diagPlanner.hoursPerWeek}" onkeydown="if(event.key==='Enter'){event.preventDefault(); applyDiagPlanner();}" class="w-full px-3 py-2 rounded-xl bg-[#FFFDFB] border border-[#2B4C38] font-bold text-[#2B4C38]" />
+                        <button type="button" onclick="applyDiagPlanner()" class="px-2.5 py-2 rounded-xl bg-[#2B4C38] text-white font-bold hover:bg-[#1E3628]">→</button>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase text-[#A47E67] mb-1">Horas estimadas / tópico</label>
+                      <div class="flex items-center gap-1.5">
+                        <input id="diagHoursTopicInput" type="number" min="0.5" max="20" step="0.5" value="${diagPlanner.hoursPerTopic}" onkeydown="if(event.key==='Enter'){event.preventDefault(); applyDiagPlanner();}" class="w-full px-3 py-2 rounded-xl bg-[#FFFDFB] border border-[#D6C1B4] font-bold text-[#61301A]" />
+                        <button type="button" onclick="applyDiagPlanner()" class="px-2.5 py-2 rounded-xl bg-[#8D5630] text-white font-bold hover:bg-[#61301A]">→</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
+                    <div class="p-3 rounded-xl bg-[#FFFDFB] border border-[#E6D8CE]">
+                      <p class="text-[10px] text-[#A47E67] font-semibold">Tópicos restantes</p>
+                      <p class="font-serif text-2xl font-bold text-[#61301A]">${pending.length}<span class="text-xs font-sans font-normal text-[#A47E67]">/${pool.length}</span></p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#FFFDFB] border border-[#E6D8CE]">
+                      <p class="text-[10px] text-[#A47E67] font-semibold">Carga estimada</p>
+                      <p class="font-serif text-2xl font-bold text-[#8D5630]">${totalHours.toFixed(0)}h</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#E9F2EC]/70 border border-[#B7CEBF]">
+                      <p class="text-[10px] text-[#2B4C38] font-semibold">Tempo p/ concluir</p>
+                      <p class="font-serif text-2xl font-bold text-[#2B4C38]">${weeks.toFixed(1)} sem.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#E9F2EC]/70 border border-[#B7CEBF]">
+                      <p class="text-[10px] text-[#2B4C38] font-semibold">Previsão (${topicsPerWeek.toFixed(1)} tóp./sem)</p>
+                      <p class="font-serif text-xl font-bold text-[#2B4C38]">${formatDateBR(estDate)}</p>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })()}
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               ${insights.map(ins => `
                 <div class="p-4 rounded-2xl border flex flex-col justify-between gap-2.5 ${levelStyles[ins.level] || levelStyles.dica}">
