@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Study Dashboard Med — UFMG</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 8l4 12c-5 4-8 12-8 21 0 12 7 17 16 17s16-5 16-17c0-9-3-17-8-21l4-12-8 8c-2.5-.8-5.5-.8-8 0L20 8z' fill='%23A47E67' stroke='%2361301A' stroke-width='2.5'/%3E%3Cellipse cx='32' cy='41' rx='11' ry='12' fill='%23FAF6F0'/%3E%3Ccircle cx='25' cy='25' r='2.5' fill='%23FFFDFB' stroke='%2361301A' stroke-width='1.2'/%3E%3Ccircle cx='39' cy='25' r='2.5' fill='%23FFFDFB' stroke='%2361301A' stroke-width='1.2'/%3E%3Ccircle cx='25' cy='25' r='1' fill='%2361301A'/%3E%3Ccircle cx='39' cy='25' r='1' fill='%2361301A'/%3E%3Cellipse cx='32' cy='27' rx='2.2' ry='1.2' fill='%2361301A'/%3E%3Cpath d='M26 35l2.5-2 2.5 2M33 35l2.5-2 2.5 2M29.5 40l2.5-2 2.5 2' stroke='%238D5630' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Supabase JS v2 CDN (Account Auth & Cloud Sync) -->
@@ -174,16 +175,17 @@
         <div class="flex items-center justify-between">
           <button onclick="navigate('home')" class="flex items-center gap-3 text-left group">
             <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#EFE5DC] to-[#E9F2EC] border border-[#D6C1B4] flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-              <!-- Delicate Bambi Fawn & Woodland emblem -->
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 5c-1.5 0-3 1.5-2.5 3.5C5.5 9.5 7 9.5 8 9" fill="#D6C1B4" stroke="#8D5630"/>
-                <path d="M17 5c1.5 0 3 1.5 2.5 3.5C18.5 9.5 17 9.5 16 9" fill="#D6C1B4" stroke="#8D5630"/>
-                <ellipse cx="12" cy="13.5" rx="5.2" ry="5.5" fill="#D6C1B4" stroke="#61301A"/>
-                <circle cx="10.2" cy="12.5" r="0.7" fill="#61301A"/>
-                <circle cx="13.8" cy="12.5" r="0.7" fill="#61301A"/>
-                <ellipse cx="12" cy="15.2" rx="1.1" ry="0.7" fill="#61301A"/>
-                <circle cx="10" cy="10" r="0.5" fill="#FFFDFB"/>
-                <circle cx="14" cy="10" r="0.5" fill="#FFFDFB"/>
+              <!-- Totoro Bambi/Woodland emblem -->
+              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+                <path d="M20 8l4 12c-5 4-8 12-8 21 0 12 7 17 16 17s16-5 16-17c0-9-3-17-8-21l4-12-8 8c-2.5-.8-5.5-.8-8 0L20 8z" fill="#A47E67" stroke="#61301A" stroke-width="2.4" stroke-linejoin="round"/>
+                <ellipse cx="32" cy="41" rx="11" ry="12" fill="#FAF6F0"/>
+                <circle cx="25" cy="25" r="2.6" fill="#FFFDFB" stroke="#61301A" stroke-width="1.3"/>
+                <circle cx="39" cy="25" r="2.6" fill="#FFFDFB" stroke="#61301A" stroke-width="1.3"/>
+                <circle cx="25" cy="25" r="1.1" fill="#61301A"/>
+                <circle cx="39" cy="25" r="1.1" fill="#61301A"/>
+                <ellipse cx="32" cy="27.5" rx="2.2" ry="1.2" fill="#61301A"/>
+                <path d="M13 28h7M13 31h7M44 28h7M44 31h7" stroke="#61301A" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M26 35l2.5-2 2.5 2M33 35l2.5-2 2.5 2M29.5 40l2.5-2 2.5 2" stroke="#8D5630" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <div>
@@ -246,13 +248,15 @@
       <header class="lg:hidden sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E6D8CE] px-3.5 py-2.5 flex items-center justify-between gap-2">
         <button onclick="navigate('home')" class="flex items-center gap-2 text-left min-w-0">
           <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#EFE5DC] to-[#E9F2EC] border border-[#D6C1B4] flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 5c-1.5 0-3 1.5-2.5 3.5C5.5 9.5 7 9.5 8 9" fill="#D6C1B4" stroke="#8D5630"/>
-              <path d="M17 5c1.5 0 3 1.5 2.5 3.5C18.5 9.5 17 9.5 16 9" fill="#D6C1B4" stroke="#8D5630"/>
-              <ellipse cx="12" cy="13.5" rx="5.2" ry="5.5" fill="#D6C1B4" stroke="#61301A"/>
-              <circle cx="10.2" cy="12.5" r="0.7" fill="#61301A"/>
-              <circle cx="13.8" cy="12.5" r="0.7" fill="#61301A"/>
-              <ellipse cx="12" cy="15.2" rx="1.1" ry="0.7" fill="#61301A"/>
+            <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
+              <path d="M20 8l4 12c-5 4-8 12-8 21 0 12 7 17 16 17s16-5 16-17c0-9-3-17-8-21l4-12-8 8c-2.5-.8-5.5-.8-8 0L20 8z" fill="#A47E67" stroke="#61301A" stroke-width="2.6" stroke-linejoin="round"/>
+              <ellipse cx="32" cy="41" rx="11" ry="12" fill="#FAF6F0"/>
+              <circle cx="25" cy="25" r="2.6" fill="#FFFDFB" stroke="#61301A" stroke-width="1.3"/>
+              <circle cx="39" cy="25" r="2.6" fill="#FFFDFB" stroke="#61301A" stroke-width="1.3"/>
+              <circle cx="25" cy="25" r="1.1" fill="#61301A"/>
+              <circle cx="39" cy="25" r="1.1" fill="#61301A"/>
+              <ellipse cx="32" cy="27.5" rx="2.2" ry="1.2" fill="#61301A"/>
+              <path d="M26 35l2.5-2 2.5 2M33 35l2.5-2 2.5 2" stroke="#8D5630" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
           <div class="min-w-0">
@@ -9506,7 +9510,7 @@ window.UFMG_QUESTIONS_MOF057 = [
       if (!merged.ui.collapsedNavGroups || typeof merged.ui.collapsedNavGroups !== 'object') merged.ui.collapsedNavGroups = {};
       if (!merged.ui.expandedSidebarPeriods || typeof merged.ui.expandedSidebarPeriods !== 'object') merged.ui.expandedSidebarPeriods = { 1: true };
       if (!merged.ui.activeCourseId) merged.ui.activeCourseId = merged.ui.activeSubject || 'IMA175';
-      if (!['week', 'semester', 'modules', 'calendar'].includes(merged.ui.plannerTab)) merged.ui.plannerTab = 'week';
+      if (!['modules', 'calendar'].includes(merged.ui.plannerTab)) merged.ui.plannerTab = 'calendar';
       if (!['pre', 'sem'].includes(merged.ui.studyPhase)) merged.ui.studyPhase = 'pre';
       if (!['weekly', 'modules'].includes(merged.ui.homeViewMode)) merged.ui.homeViewMode = 'weekly';
       if (!merged.ui.expandedModules || typeof merged.ui.expandedModules !== 'object') merged.ui.expandedModules = { 'IMA175_1': true, 'MOF057_1': true };
@@ -10033,8 +10037,7 @@ window.UFMG_QUESTIONS_MOF057 = [
         id: 'planning',
         title: 'Planning',
         items: [
-          { id: 'planner_week', label: 'Metas Semanais', icon: 'calendar' },
-          { id: 'planner_calendar', label: 'Calendar', icon: 'clock' },
+          { id: 'planner_calendar', label: 'Calendário', icon: 'calendar' },
         ]
       },
       {
@@ -10140,14 +10143,14 @@ window.UFMG_QUESTIONS_MOF057 = [
         const labelText = c.code ? `${c.short || c.name} — ${c.code}` : (c.short || c.name);
         const catMeta = getCourseCategoryMeta(c.category);
         const statusBadge = isFailedHist
-          ? `<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-[#FCEAEA] text-[#9E2A3B] font-semibold shrink-0">Reprov. ${c.finalGrade ?? '55'}</span>`
+          ? `<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-[#FCEAEA] text-[#9E2A3B] font-semibold shrink-0">Reprov.</span>`
           : c.status === 'concluida'
             ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-[#F2EDE4] text-[#8B6F4E] font-semibold shrink-0">Concl.</span>'
             : c.status === 'ativa'
               ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-[#E9F2EC] text-[#2B4C38] font-semibold shrink-0">Ativa</span>'
               : c.status === 'trancada'
                 ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-[#FCEAEA] text-[#9E2A3B] font-semibold shrink-0">Tranc.</span>'
-                : '';
+                : '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-[#FAF6F0] text-[#A47E67] font-semibold shrink-0">Inat.</span>';
         const selCls = isSelected
           ? (c.id === 'MOF057' ? 'bg-[#F5ECE5] text-[#61301A] border-[#D6C1B4] font-semibold' : isFailedHist ? 'bg-[#FCEAEA]/70 text-[#9E2A3B] border-[#E8B7BD] font-semibold' : 'bg-[#E9F2EC] text-[#2B4C38] border-[#B7CEBF]/80 font-semibold')
           : 'border-transparent text-[#4B5853] hover:bg-[#FFFFFF] hover:text-[#61301A]';
@@ -10220,7 +10223,7 @@ window.UFMG_QUESTIONS_MOF057 = [
             <div class="${isOpen ? 'px-1.5 pb-1.5 pt-0.5 space-y-0.5' : 'hidden'}">
               <div class="flex items-center justify-between px-2 py-0.5 mb-0.5">
                 <span class="text-[9.5px] uppercase tracking-wider font-semibold text-[#A47E67]">Disciplinas</span>
-                <button type="button" onclick="openPeriodTimetableModal(${pNum})" class="text-[10px] font-semibold text-[#2B4C38] hover:underline" title="Abrir grade horária do ${pNum}º período">📅 Grade</button>
+                <button type="button" onclick="openPeriodTimetableModal(${pNum})" class="text-[10px] font-semibold text-[#2B4C38] hover:underline" title="Abrir grade horária do ${pNum}º período">❀ Grade</button>
               </div>
               ${bodyHTML}
             </div>
@@ -10260,7 +10263,7 @@ window.UFMG_QUESTIONS_MOF057 = [
         { id: 'home', label: 'Início', icon: 'sparkles', active: curView === 'home', action: "navigate('home')" },
         { id: 'focus', label: 'Focus', icon: 'clock', active: curView === 'focus', action: "navigate('focus')" },
         { id: 'subject', label: 'Matérias', icon: 'book', active: curView === 'subject_hub' || curView === 'course_detail' || curView === 'archive', action: 'openMobileSubjectsModal()' },
-        { id: 'planner', label: 'Agenda', icon: 'calendar', active: curView === 'planner', action: "navigate('planner', { plannerTab: 'week' })" },
+        { id: 'planner', label: 'Agenda', icon: 'calendar', active: curView === 'planner', action: "navigate('planner', { plannerTab: 'calendar' })" },
         { id: 'more', label: 'Menu', icon: 'clipboard', active: ['lab', 'library', 'performance', 'grades'].includes(curView), action: 'openMobileMoreModal()' },
       ];
       el.innerHTML = tabs.map(t => `
@@ -10291,7 +10294,7 @@ window.UFMG_QUESTIONS_MOF057 = [
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFFDFB] text-[#8D5630] border border-[#D6C1B4]">Ativa</span>
             </button>
             <button type="button" onclick="closeModal(); navigate('archive')" class="w-full flex items-center justify-between p-3 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE] text-left">
-              <span class="text-xs font-semibold text-[#61301A]">📚 Medical Archive (Todos os 12 Períodos)</span>
+              <span class="text-xs font-semibold text-[#61301A]">✿ Medical Archive (Todos os 12 Períodos)</span>
               <span class="text-xs text-[#8D5630]">→</span>
             </button>
             <div class="pt-2 border-t border-dashed border-[#E6D8CE] space-y-2">
@@ -10402,7 +10405,7 @@ window.UFMG_QUESTIONS_MOF057 = [
         { id: 'home', label: 'Início', icon: 'sparkles', active: curView === 'home', action: "navigate('home')" },
         { id: 'focus', label: 'Focus', icon: 'clock', active: curView === 'focus', action: "navigate('focus')" },
         { id: 'subject', label: 'Matérias', icon: 'book', active: curView === 'subject_hub' || curView === 'course_detail' || curView === 'archive', action: 'openMobileSubjectsModal()' },
-        { id: 'planner', label: 'Agenda', icon: 'calendar', active: curView === 'planner', action: "navigate('planner', { plannerTab: 'week' })" },
+        { id: 'planner', label: 'Agenda', icon: 'calendar', active: curView === 'planner', action: "navigate('planner', { plannerTab: 'calendar' })" },
         { id: 'more', label: 'Menu', icon: 'clipboard', active: ['lab', 'library', 'performance', 'grades'].includes(curView), action: 'openMobileMoreModal()' },
       ];
       el.innerHTML = tabs.map(t => `
@@ -10433,7 +10436,7 @@ window.UFMG_QUESTIONS_MOF057 = [
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFFDFB] text-[#8D5630] border border-[#D6C1B4]">Ativa</span>
             </button>
             <button type="button" onclick="closeModal(); navigate('archive')" class="w-full flex items-center justify-between p-3 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE] text-left">
-              <span class="text-xs font-semibold text-[#61301A]">📚 Medical Archive (Todos os 12 Períodos)</span>
+              <span class="text-xs font-semibold text-[#61301A]">✿ Medical Archive (Todos os 12 Períodos)</span>
               <span class="text-xs text-[#8D5630]">→</span>
             </button>
             <div class="pt-2 border-t border-dashed border-[#E6D8CE] space-y-2">
@@ -11659,14 +11662,10 @@ window.UFMG_QUESTIONS_MOF057 = [
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                <select title="Alterar semana de estudo deste tópico" onchange="changeTopicPreWeek('${t.id}', this.value)" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FAF6F0] text-[#8D5630] border border-[#D6C1B4] hover:border-[#61301A] cursor-pointer focus:outline-none">
-                  <option value="0" ${!t.preWeek ? 'selected' : ''}>Livre</option>
-                  ${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${Number(t.preWeek) === i + 1 ? 'selected' : ''}>S${String(i + 1).padStart(2, '0')}</option>`).join('')}
-                </select>
                 ${showModuleTag ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${subj.pillClass}">${esc(t.group)}</span>` : ''}
                 ${t.section ? `<span class="text-[10px] font-semibold text-[#A47E67]">${esc(t.section)}</span>` : ''}
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isCompletedSeal ? 'bambi-seal-done' : cp.partial ? 'bg-[#F5ECE5] text-[#8D5630] border border-[#D6C1B4]' : 'bg-[#FAF6F0] text-[#A47E67]'}">${isCompletedSeal ? '✓ Selo Concluído · ' : ''}${cp.done}/4 (${cp.pct}%)</span>
-                ${scheduledTasks.length > 0 ? `<button type="button" onclick="navigate('planner', { plannerTab: 'calendar' })" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E9F2EC] text-[#2B4C38] hover:bg-[#D8ECE0]" title="Ver no Calendário">📅 ${formatShortBR(scheduledTasks[0].date)}</button>` : ''}
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isCompletedSeal ? 'bambi-seal-done' : cp.partial ? 'bg-[#F5ECE5] text-[#8D5630] border border-[#D6C1B4]' : 'bg-[#FAF6F0] text-[#A47E67]'}">${isCompletedSeal ? '✿ Concluído · ' : ''}${cp.done}/4 (${cp.pct}%)</span>
+                ${scheduledTasks.length > 0 ? `<button type="button" onclick="navigate('planner', { plannerTab: 'calendar' })" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E9F2EC] text-[#2B4C38] hover:bg-[#D8ECE0]" title="Ver no Calendário">❀ ${formatShortBR(scheduledTasks[0].date)}</button>` : ''}
                 ${hasDiff ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FCEAEA] text-[#9E2A3B]">Com pendência</span>` : ''}
               </div>
               <p class="text-sm font-semibold text-[#61301A] leading-snug">${esc(t.title)}</p>
@@ -11677,7 +11676,7 @@ window.UFMG_QUESTIONS_MOF057 = [
               <select onchange="updateTopicMastery('${t.id}', this.value)" class="px-2 py-1 rounded-xl text-[11px] font-semibold border ${m.badge}">
                 ${Object.entries(MASTERY_LEVELS).map(([k, v]) => `<option value="${k}" ${t.mastery === k ? 'selected' : ''}>${v.label}</option>`).join('')}
               </select>
-              <button type="button" onclick="openTaskModal(null, getTopicDefaultScheduleDate('${t.id}'), '09:00', '${t.id}')" class="px-2 py-1 rounded-xl bg-[#E9F2EC] text-[#2B4C38] text-[11px] font-semibold hover:bg-[#D8ECE0]" title="Agendar este tópico em um dia do Calendário">📅 Agendar</button>
+              <button type="button" onclick="openTaskModal(null, getTopicDefaultScheduleDate('${t.id}'), '09:00', '${t.id}')" class="px-2 py-1 rounded-xl bg-[#E9F2EC] text-[#2B4C38] text-[11px] font-semibold hover:bg-[#D8ECE0]" title="Agendar este tópico em um dia do Calendário">❀ Agendar</button>
               <button type="button" onclick="openTopicDrawer('${t.id}')" class="px-2.5 py-1 rounded-xl bg-[#FAF6F0] border border-[#D6C1B4] text-[11px] font-semibold text-[#61301A] hover:bg-[#EFE5DC]">Detalhes</button>
             </div>
           </div>
@@ -11693,25 +11692,6 @@ window.UFMG_QUESTIONS_MOF057 = [
               `;
             }).join('')}
           </div>
-
-          <details ${isSylOpen ? 'open' : ''} ontoggle="setSyllabusDetailsOpen('${t.id}', this.open)" class="text-[11px] text-[#6E5650]">
-            <summary class="cursor-pointer font-semibold text-[#8D5630] hover:underline select-none">Conteúdo programático · To-do (${sylDone}/${syllabus.length})</summary>
-            <div class="mt-2 p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] space-y-1.5">
-              ${syllabus.length === 0
-                ? `<p class="text-[11px] text-[#A47E67] italic">Nenhum subitem ainda. Adicione abaixo.</p>`
-                : syllabus.map(item => `
-                  <div class="flex items-center gap-2">
-                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTopicSyllabusItem('${t.id}', '${item.id}')" class="w-3.5 h-3.5 accent-[#2B4C38] shrink-0 cursor-pointer" />
-                    <input type="text" value="${esc(item.text)}" onchange="editTopicSyllabusItem('${t.id}', '${item.id}', this.value)" class="flex-1 bg-transparent text-[11px] px-1 py-0.5 rounded border border-transparent focus:border-[#D6C1B4] focus:bg-[#FFFDFB] focus:outline-none ${item.done ? 'line-through text-[#A47E67]' : 'text-[#61301A]'}" />
-                    <button type="button" onclick="deleteTopicSyllabusItem('${t.id}', '${item.id}')" class="text-[#A47E67] hover:text-[#9E2A3B] text-[10px] px-1" title="Remover item">✕</button>
-                  </div>
-                `).join('')}
-              <form onsubmit="addTopicSyllabusItem(event, '${t.id}')" class="flex items-center gap-1.5 pt-1 border-t border-dashed border-[#E8E3D9]">
-                <input type="text" name="text" required placeholder="+ Adicionar item ao conteúdo programático..." class="flex-1 px-2.5 py-1 rounded-lg bg-[#FFFDFB] border border-[#E6D8CE] text-[11px] focus:outline-none focus:border-[#2B4C38]" />
-                <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#2B4C38] text-white text-[10px] font-semibold hover:bg-[#036149]">Adicionar</button>
-              </form>
-            </div>
-          </details>
         </div>
       `;
     }
@@ -11797,51 +11777,95 @@ window.UFMG_QUESTIONS_MOF057 = [
     /* =========================================================================
        VIEW 1: HOME — METAS SEMANAIS, PROGRESSO POR MÓDULO & ANKI DIÁRIO
        ========================================================================= */
+    function renderHomeActiveCoursesSection() {
+      const activeCourses = (state.courses || []).filter(c => c.status === 'ativa');
+      return `
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[#8D5630] text-lg">✿</span>
+              <h3 class="font-serif text-2xl font-bold text-[#61301A]">Matérias Ativas</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bambi-seal-done">${activeCourses.length}</span>
+            </div>
+            <button onclick="navigate('archive')" class="text-xs font-semibold text-[#2B4C38] hover:underline">Gerenciar todas no Archive →</button>
+          </div>
+          ${activeCourses.length === 0 ? `
+            <div class="bg-[#FFFDFB] border border-dashed border-[#D6C1B4] rounded-3xl p-8 text-center">
+              <p class="font-serif text-xl text-[#61301A]">Nenhuma matéria ativa no momento</p>
+              <p class="text-xs text-[#A47E67] mt-1">Ative uma disciplina em <strong>Matérias</strong> ou no <strong>Medical Archive</strong>.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${activeCourses.map(c => {
+                const cTopics = (state.topics || []).filter(t => t.subject === c.id);
+                const cProg = cTopics.length > 0 ? getTopicsCriteriaProgress(cTopics) : null;
+                const cSessions = getCourseStudySessions(c);
+                const cMin = cSessions.reduce((a, s) => a + (Number(s.durationMinutes) || 0), 0);
+                const catMeta = getCourseCategoryMeta(c.category);
+                return `
+                  <div class="bg-[#FFFDFB] border border-[#D6C1B4] rounded-[26px] p-5 shadow-card flex flex-col justify-between gap-4 hover:border-[#8D5630] transition">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bambi-seal-done">✿ Ativa</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF6F0] border border-[#E6D8CE] text-[#8D5630]">${c.period}º Período</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${catMeta.pillClass}">${catMeta.label}</span>
+                        </div>
+                        <h4 class="font-serif text-xl font-bold text-[#61301A] leading-snug">${esc(c.name)}</h4>
+                        ${c.code ? `<p class="text-xs font-mono text-[#A47E67] mt-0.5">${esc(c.code)}</p>` : ''}
+                      </div>
+                      <select onchange="setCourseStatus('${c.id}', this.value)" title="Alterar status da matéria" class="px-2.5 py-1 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-[11px] font-semibold text-[#61301A] shrink-0">
+                        <option value="ativa" selected>Ativa</option>
+                        <option value="nao_iniciada">Inativa</option>
+                        <option value="concluida">Concluída</option>
+                      </select>
+                    </div>
+                    <div class="space-y-2">
+                      ${cProg ? `
+                        <div class="flex items-center justify-between text-[11px] text-[#A47E67]">
+                          <span>Progresso nos tópicos</span>
+                          <strong class="text-[#2B4C38]">${cProg.completedTopics}/${cProg.totalTopics} (${cProg.pct}%)</strong>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-[#FAF6F0] overflow-hidden">
+                          <div class="h-full rounded-full bg-[#2B4C38]" style="width:${cProg.pct}%"></div>
+                        </div>
+                      ` : ''}
+                      <div class="flex items-center justify-between pt-2 border-t border-dashed border-[#E6D8CE] text-xs">
+                        <span class="text-[#A47E67]">Estudado: <strong class="text-[#61301A]">${formatMinutes(cMin)}</strong></span>
+                        <div class="flex items-center gap-2">
+                          <button type="button" onclick="state.timerState.selectedSubject='${esc(c.id)}'; navigate('focus')" class="px-3 py-1.5 rounded-xl bg-[#F5ECE5] text-[#8D5630] text-[11px] font-semibold hover:bg-[#EFE5DC]">✦ Focar</button>
+                          <button type="button" onclick="openCourseView('${esc(c.id)}')" class="px-3.5 py-1.5 rounded-xl bg-[#2B4C38] text-white text-[11px] font-semibold hover:bg-[#1E3628]">Abrir →</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
     function renderHomeView() {
-      const today = todayISO();
-      const studyPhase = state.ui.studyPhase || 'pre';
-      const homeViewMode = state.ui.homeViewMode || 'weekly';
-      const curPreWeek = state.ui.selectedWeek && state.ui.selectedWeek.startsWith('S') && !state.ui.selectedWeek.startsWith('SL')
-        ? state.ui.selectedWeek
-        : getCurrentPreWeekCode();
-      const curSemWeek = state.ui.selectedSemWeek || getCurrentSemWeekCode();
-
-      const preProg = getTopicsCriteriaProgress(state.topics);
-      const imaTopics = state.topics.filter(t => t.subject === 'IMA175');
-      const mofTopics = state.topics.filter(t => t.subject === 'MOF057');
-      const imaProg = getTopicsCriteriaProgress(imaTopics);
-      const mofProg = getTopicsCriteriaProgress(mofTopics);
-      const imaMods = getSubjectModules('IMA175');
-      const mofMods = getSubjectModules('MOF057');
-
-      const weekSummary = getWeekGoalProgress(curPreWeek);
-      const weekGoalObj = weekSummary.goal;
-      const semCountdown = daysDiff(today, state.profile.semesterStartDate || '2027-03-01');
-      const nextExam = getNextExam();
-      const ankiStats = getAnkiConsistencyStats();
       const focusStats = getTodayFocusStats();
       const ts = state.timerState;
       const { displaySec } = getCurrentTimerSeconds();
       const turmaLabel = (state.profile.turma === 'D' || state.profile.turma === 'C') ? `Turma ${state.profile.turma} (C/D)` : `Turma ${state.profile.turma}`;
       const coverSrc = state.profile.hasIndexedCover ? safeUrl(mediaCache['cover_hero']) : safeUrl(state.profile.coverUrl);
 
-      const gapTopics = getSemesterGapTopics();
-      const pendingAllTopics = state.topics.filter(t => !getTopicChecklistProgress(t).completed && (t.difficulties || t.pendingNotes || getTopicChecklistProgress(t).partial));
-      const weekSemLogs = (state.semesterLogs || []).filter(l => l.weekCode === curSemWeek);
-
       return `
         <div class="space-y-6 animate-view">
           <!-- 1. HERO SECTION -->
           <section class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] overflow-hidden shadow-soft">
-            <div class="relative h-36 sm:h-48 w-full bg-[#EFE5DC]">
+            <div class="relative h-36 sm:h-44 w-full bg-[#EFE5DC]">
               ${coverSrc
                 ? `<img src="${esc(coverSrc)}" alt="Capa personalizada" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
                 : defaultHeroCoverSVG()
               }
               <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
                 <button onclick="openCoverModal()" class="px-3 py-1.5 rounded-full bg-[#FFFDFB]/90 backdrop-blur-sm border border-[#E6D8CE] text-xs font-medium text-[#8D5630] hover:bg-[#EFE5DC] shadow-sm transition flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.5-4.5a2 2 0 012.8 0L16 16m-2-2l1.5-1.5a2 2 0 012.8 0L20 14M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                  Personalizar capa
+                  ✦ Personalizar capa
                 </button>
               </div>
             </div>
@@ -11850,121 +11874,29 @@ window.UFMG_QUESTIONS_MOF057 = [
               <div>
                 <div class="flex items-center gap-2 text-xs font-medium text-[#A47E67] mb-1">
                   <span>Olá, <strong class="text-[#8D5630]">${esc(state.profile.name)}</strong></span>
-                  <span>·</span>
+                  <span>・</span>
                   <span>${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
                 </div>
                 <h2 class="font-serif italic text-3xl sm:text-4xl font-semibold text-[#61301A] tracking-tight leading-snug">
                   “be patient with the person you are becoming.”
                 </h2>
-                <p class="mt-1 text-sm text-[#A47E67] font-serif italic text-base">
-                  Little by little, a little becomes a lot.
-                </p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <div class="inline-flex p-1 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE]">
-                  <button onclick="setStudyPhase('pre')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${studyPhase === 'pre' ? 'bg-[#2B4C38] text-white shadow-sm' : 'text-[#A47E67] hover:text-[#61301A]'}">Pré-semestre (12 sem.)</button>
-                  <button onclick="setStudyPhase('sem')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${studyPhase === 'sem' ? 'bg-[#8D5630] text-white shadow-sm' : 'text-[#A47E67] hover:text-[#61301A]'}">Semestre 2027/1</button>
-                </div>
                 <button onclick="openPreferencesModal()" class="px-3.5 py-2 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs font-medium text-[#A47E67] hover:border-[#D6C1B4] hover:text-[#8D5630] transition">
-                  ${esc(turmaLabel)} · Preferências
+                  ${esc(turmaLabel)} ・ Preferências
                 </button>
               </div>
             </div>
           </section>
 
-          <!-- 2. INDICADORES ESTRATÉGICOS (SEM OBRIGAÇÕES DIÁRIAS DE CONTEÚDO) -->
-          <section>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-              <div class="flex items-center gap-2">
-                ${svgCoquetteBow('w-6 h-4')}
-                <h3 class="font-serif text-2xl font-semibold text-[#61301A]">Visão Geral do Planejamento</h3>
-              </div>
-              <div class="flex items-center gap-2">
-                <div class="inline-flex p-1 rounded-2xl bg-[#FFFDFB] border border-[#E6D8CE] shadow-card">
-                  <button onclick="setHomeViewMode('weekly')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${homeViewMode === 'weekly' ? 'bg-[#61301A] text-white' : 'text-[#A47E67] hover:text-[#61301A]'}">Visão Semanal</button>
-                  <button onclick="setHomeViewMode('modules')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${homeViewMode === 'modules' ? 'bg-[#61301A] text-white' : 'text-[#A47E67] hover:text-[#61301A]'}">Visão por Módulos</button>
-                </div>
-                <button onclick="navigate('performance')" class="text-xs font-semibold text-[#2B4C38] hover:underline px-2">Estatísticas →</button>
-              </div>
-            </div>
+          <!-- 2. MATÉRIAS ATIVAS DO MOMENTO -->
+          ${renderHomeActiveCoursesSection()}
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <!-- Card 1: Semana Atual -->
-              <div onclick="navigate('planner', { plannerTab: '${studyPhase === 'sem' ? 'semester' : 'week'}' })" class="p-4 rounded-3xl border border-[#D6C1B4]/80 bg-[#FFFDFB] shadow-card flex flex-col justify-between cursor-pointer transition hover:-translate-y-0.5">
-                <p class="text-[11px] font-semibold text-[#A47E67]">${studyPhase === 'sem' ? 'Semana Letiva' : 'Semana Atual'}</p>
-                <p class="font-serif text-3xl font-bold mt-1 leading-tight text-[#2B4C38]">
-                  ${studyPhase === 'sem' ? esc(curSemWeek) : `${esc(curPreWeek)} · ${weekSummary.overall.pct}%`}
-                </p>
-                <p class="text-[11px] text-[#A47E67] mt-1.5 leading-snug">
-                  ${studyPhase === 'sem'
-                    ? `${weekSemLogs.length} aula(s) · ${gapTopics.length} lacuna(s)`
-                    : `${weekSummary.pendingCount} subtópico(s) pendente(s)`}
-                </p>
-              </div>
-
-              <!-- Card 2: IMA175 -->
-              <div onclick="openSubjectHub('IMA175')" class="p-4 rounded-3xl border border-[#B7CEBF]/80 bg-[#FFFDFB] shadow-card flex flex-col justify-between cursor-pointer transition hover:-translate-y-0.5">
-                <p class="text-[11px] font-semibold text-[#A47E67]">Anatomia · IMA175</p>
-                <p class="font-serif text-3xl font-bold mt-1 leading-tight text-[#2B4C38]">${imaProg.pct}%</p>
-                <div class="grid grid-cols-3 gap-1 mt-2">
-                  ${imaMods.map(m => `
-                    <div class="h-1.5 rounded-full bg-[#FAF6F0] overflow-hidden" title="${esc(m.name)}: ${m.progress.pct}%">
-                      <div class="h-full bg-[#2B4C38]" style="width:${m.progress.pct}%"></div>
-                    </div>
-                  `).join('')}
-                </div>
-                <p class="text-[11px] text-[#A47E67] mt-1.5">${imaProg.completedTopics}/${imaProg.totalTopics} concluídos</p>
-              </div>
-
-              <!-- Card 3: MOF057 -->
-              <div onclick="openSubjectHub('MOF057')" class="p-4 rounded-3xl border border-[#D6C1B4]/80 bg-[#FFFDFB] shadow-card flex flex-col justify-between cursor-pointer transition hover:-translate-y-0.5">
-                <p class="text-[11px] font-semibold text-[#A47E67]">CHG · MOF057</p>
-                <p class="font-serif text-3xl font-bold mt-1 leading-tight text-[#8D5630]">${mofProg.pct}%</p>
-                <div class="grid grid-cols-3 gap-1 mt-2">
-                  ${mofMods.map(m => `
-                    <div class="h-1.5 rounded-full bg-[#FAF6F0] overflow-hidden" title="${esc(m.name)}: ${m.progress.pct}%">
-                      <div class="h-full bg-[#8D5630]" style="width:${m.progress.pct}%"></div>
-                    </div>
-                  `).join('')}
-                </div>
-                <p class="text-[11px] text-[#A47E67] mt-1.5">${mofProg.completedTopics}/${mofProg.totalTopics} concluídos</p>
-              </div>
-
-              <!-- Card 4: Pré-semestre & Contagem Regressiva -->
-              <div onclick="navigate('planner', { plannerTab: 'week' })" class="p-4 rounded-3xl border border-[#D6C1B4]/80 bg-[#FFFDFB] shadow-card flex flex-col justify-between cursor-pointer transition hover:-translate-y-0.5">
-                <p class="text-[11px] font-semibold text-[#A47E67]">Pré-semestre · 2027/1</p>
-                <p class="font-serif text-3xl font-bold mt-1 leading-tight text-[#61301A]">${preProg.pct}% <span class="text-sm font-normal text-[#A47E67]">(${preProg.completedTopics}/${preProg.totalTopics})</span></p>
-                <div class="w-full h-1.5 rounded-full bg-[#FAF6F0] mt-2 overflow-hidden">
-                  <div class="h-full rounded-full bg-[#2B4C38]" style="width:${preProg.pct}%"></div>
-                </div>
-                <p class="text-[11px] text-[#A47E67] mt-1.5 leading-snug">
-                  ${semCountdown > 0 ? `Faltam ${semCountdown}d p/ 01/03/2027` : 'Semestre 2027/1 em andamento'}
-                  ${nextExam ? ` · Prova: ${formatShortBR(nextExam.date)}` : ''}
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- 3. ÁREA PRINCIPAL: METAS DA SEMANA / SEMESTRE OU VISÃO POR MÓDULOS -->
-          ${homeViewMode === 'modules'
-            ? `<section class="space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                  <h3 class="font-serif text-2xl font-bold text-[#61301A]">Estrutura Curricular por Módulos (3 + 3)</h3>
-                  <button onclick="navigate('archive')" class="text-xs font-semibold text-[#2B4C38] hover:underline">Abrir Medical Archive →</button>
-                </div>
-                ${renderCurricularModulesView()}
-              </section>`
-            : studyPhase === 'sem'
-              ? renderHomeSemesterSection(curSemWeek, weekSemLogs, gapTopics)
-              : renderHomeWeeklySection(curPreWeek, weekGoalObj, weekSummary)
-          }
-
-          <!-- 4. STUDY TIMER + PERSONAL CORNER -->
+          <!-- 3. STUDY TIMER + MINI CALENDÁRIO -->
           <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-5 space-y-5">
-
+            <div class="lg:col-span-5">
               <!-- Study Timer Livre -->
-              <div class="bg-gradient-to-b from-[#F5ECE5] to-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-5 shadow-soft">
+              <div class="bg-gradient-to-b from-[#F5ECE5] to-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-5 shadow-soft h-full flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-3">
                   <div>
                     <p class="text-[11px] uppercase tracking-[0.15em] text-[#A47E67] font-semibold">Study Timer</p>
@@ -11980,65 +11912,19 @@ window.UFMG_QUESTIONS_MOF057 = [
                     <button onclick="setTimerMode('${tab.id}')" class="py-1 px-2 rounded-full text-[11px] font-semibold border ${ts.mode === tab.id ? 'bg-[#8D5630] text-white border-[#8D5630]' : 'bg-[#FFFDFB] text-[#A47E67] border-[#E6D8CE]'}">${tab.label}</button>
                   `).join('')}
                 </div>
-                <div class="text-center py-1">
+                <div class="text-center py-2">
                   <div data-timer-clock class="font-display text-5xl font-bold tracking-tight text-[#61301A] tabular-nums">${formatClock(displaySec)}</div>
-                  <p class="text-[11px] text-[#A47E67] mt-1">${getSubjectMeta(ts.selectedSubject)?.short || 'Estudo'} · Hoje: ${formatMinutes(focusStats.focusMin)}</p>
-                  <div class="flex items-center justify-center gap-3 mt-3">
+                  <p class="text-[11px] text-[#A47E67] mt-1">${getSubjectMeta(ts.selectedSubject)?.short || 'Estudo'} ・ Hoje: ${formatMinutes(focusStats.focusMin)}</p>
+                  <div class="flex items-center justify-center gap-3 mt-4">
                     <button onclick="resetTimer()" title="Reiniciar" class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#E6D8CE] text-[#A47E67] hover:text-[#8D5630] flex items-center justify-center">↺</button>
                     <button onclick="toggleTimerRun()" title="${ts.running ? 'Pausar' : 'Iniciar'}" class="w-12 h-12 rounded-full bg-[#8D5630] text-white flex items-center justify-center shadow-md">${ts.running ? '❚❚' : '▶'}</button>
-                    <button onclick="finishAndLogTimer(true)" ${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'disabled' : ''} title="${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'Inicie a sessão para registrar' : 'Registrar sessão'}" class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#E6D8CE] text-[#2B4C38] flex items-center justify-center transition ${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'opacity-45 cursor-not-allowed pointer-events-none' : 'hover:bg-[#E9F2EC]'}">✓</button>
+                    <button onclick="finishAndLogTimer(true)" ${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'disabled' : ''} title="${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'Inicie a sessão para registrar' : 'Registrar sessão'}" class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#E6D8CE] text-[#2B4C38] flex items-center justify-center transition ${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'opacity-45 cursor-not-allowed pointer-events-none' : 'hover:bg-[#E9F2EC]'}">✿</button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Direita: Pendências / Dificuldades + Post-it + Mini Calendário -->
-            <div class="lg:col-span-7 space-y-5">
-              <div class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-5 shadow-soft grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-                <div class="md:col-span-7 space-y-2.5">
-                  <div class="flex items-center justify-between">
-                    <h3 class="font-serif text-xl font-bold text-[#61301A]">Pendências & Lembretes</h3>
-                    <span class="text-[11px] font-semibold text-[#A47E67]">${pendingAllTopics.length} subtópico(s)</span>
-                  </div>
-                  <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
-                    ${pendingAllTopics.length === 0
-                      ? `<p class="text-xs text-[#A47E67] italic py-3">Nenhum subtópico em andamento ou com dificuldade aberta.</p>`
-                      : pendingAllTopics.slice(0, 5).map(t => {
-                        const cp = getTopicChecklistProgress(t);
-                        return `
-                          <button type="button" onclick="openTopicDrawer('${t.id}')" class="w-full text-left px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] hover:border-[#D6C1B4] flex items-center justify-between gap-2 text-xs">
-                            <span class="truncate font-semibold text-[#61301A]">${esc(t.subject)} · ${esc(t.title)}</span>
-                            <span class="shrink-0 text-[10px] font-bold ${t.difficulties ? 'text-[#9E2A3B]' : 'text-[#8F6525]'}">${cp.done}/4</span>
-                          </button>
-                        `;
-                      }).join('')}
-                  </div>
-                  <form onsubmit="addPersonalTodo(event)" class="flex gap-2 pt-1">
-                    <input type="text" name="text" required placeholder="Adicionar lembrete rápido..." class="flex-1 px-3 py-1.5 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs" />
-                    <button type="submit" class="px-3 py-1.5 rounded-xl bg-[#8D5630] text-white text-xs font-semibold">+</button>
-                  </form>
-                  ${state.personalTodos.slice(0, 4).map(td => `
-                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[#FAF6F0]/70 text-xs">
-                      <label class="flex items-center gap-2 min-w-0 cursor-pointer flex-1">
-                        <input type="checkbox" ${td.done ? 'checked' : ''} onchange="togglePersonalTodo('${td.id}')" class="accent-[#8D5630] w-3.5 h-3.5 shrink-0" />
-                        <span class="${td.done ? 'line-through text-[#A47E67]' : 'text-[#61301A]'} truncate">${esc(td.text)}</span>
-                      </label>
-                      <button onclick="deletePersonalTodo('${td.id}')" class="text-[#A47E67] hover:text-[#9E2A3B] text-xs">✕</button>
-                    </div>
-                  `).join('')}
-                </div>
-
-                <div class="md:col-span-5">
-                  <div class="bg-[#FDF5DB] border border-[#EBDAA4] rounded-2xl p-3.5 shadow-card">
-                    <div class="flex items-center justify-between mb-1">
-                      <span class="font-serif italic font-bold text-sm text-[#7A5E3B]">Post-it · Anotações</span>
-                      <span class="text-[10px] text-[#9E845E]">auto-save</span>
-                    </div>
-                    <textarea id="postItTextarea" rows="7" placeholder="Lembretes rápidos, livros ou observações..." oninput="updateProfileField('postItNote', this.value, true)" class="w-full bg-transparent text-xs text-[#4A3B27] leading-relaxed focus:outline-none resize-none">${esc(state.profile.postItNote || '')}</textarea>
-                  </div>
-                </div>
-              </div>
-
+            <div class="lg:col-span-7">
               <div class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-5 shadow-soft">
                 ${renderMiniCalendar()}
               </div>
@@ -12214,18 +12100,17 @@ window.UFMG_QUESTIONS_MOF057 = [
        VIEW 2: METAS SEMANAIS (12 SEM.), SEMESTRE 2027/1, MÓDULOS, CALENDÁRIO & KANBAN
        ========================================================================= */
     function renderPlannerView() {
-      const tab = state.ui.plannerTab || 'week';
+      const tab = state.ui.plannerTab === 'modules' ? 'modules' : 'calendar';
       const calSub = state.ui.calendarSubView || 'month';
       const overdue = getOverdueTasks();
       return `
         <div class="space-y-6 animate-view">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.16em] text-[#2B4C38] font-bold">Planning · Metas Semanais, Semestre & Calendário</p>
-              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#61301A]">Metas Semanais & Consolidação</h2>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[#2B4C38] font-bold">Planning ・ Calendário & Módulos</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#61301A]">Agenda & Módulos</h2>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openSemesterLogModal()" class="px-3.5 py-2 rounded-xl bg-[#2B4C38] text-white text-xs font-semibold hover:bg-[#036149]">+ Registrar Aula (2027/1)</button>
               <button onclick="openCalendarEventModal()" class="px-3.5 py-2 rounded-xl bg-[#8D5630] text-white text-xs font-semibold hover:bg-[#61301A]">+ Evento / Prova</button>
             </div>
           </div>
@@ -12242,10 +12127,8 @@ window.UFMG_QUESTIONS_MOF057 = [
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-[#FFFDFB] border border-[#E6D8CE] shadow-card gap-1">
               ${[
-                { id: 'week', label: 'Metas Semanais (12 Sem.)' },
-                { id: 'semester', label: 'Semestre 2027/1 (Revisão)' },
-                { id: 'modules', label: 'Módulos (3 + 3)' },
                 { id: 'calendar', label: 'Calendário' },
+                { id: 'modules', label: 'Módulos (3 + 3)' },
               ].map(t => `
                 <button onclick="state.ui.plannerTab='${t.id}'; saveState(); renderApp()" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${tab === t.id ? 'bg-[#61301A] text-white shadow-sm' : 'text-[#A47E67] hover:text-[#61301A]'}">${t.label}</button>
               `).join('')}
@@ -12259,13 +12142,9 @@ window.UFMG_QUESTIONS_MOF057 = [
             ` : ''}
           </div>
 
-          ${tab === 'week'
-            ? renderWeeklyColumnsView()
-            : tab === 'semester'
-              ? renderSemesterTrackingView()
-              : tab === 'modules'
-                ? renderCurricularModulesView()
-                : (calSub === 'week' ? renderCalendarWeekView() : renderFullCalendarView())}
+          ${tab === 'modules'
+            ? renderCurricularModulesView()
+            : (calSub === 'week' ? renderCalendarWeekView() : renderFullCalendarView())}
         </div>
       `;
     }
@@ -13671,7 +13550,7 @@ window.UFMG_QUESTIONS_MOF057 = [
                 <div class="flex flex-wrap items-center gap-2 mb-1.5">
                   <span class="px-3 py-0.5 rounded-full text-xs font-bold ${subj.pillClass}">${esc(courseObj?.code || subj.code)} · ${courseObj ? (courseObj.isRetake ? 'Retomada 2027/1 (1º Período)' : courseObj.period + 'º Período') : '1º Período'}</span>
                   ${courseObj ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getCourseCategoryMeta(courseObj.category).pillClass}">${getCourseCategoryMeta(courseObj.category).label}</span>` : ''}
-                  ${courseObj?.location ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#FAF8F5] border border-[#E8E3D9] text-[#6B706B]">📍 ${esc(courseObj.location)}</span>` : ''}
+                  ${courseObj?.location ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#FAF8F5] border border-[#E8E3D9] text-[#6B706B]">・ ${esc(courseObj.location)}</span>` : ''}
                   ${(code === 'IMA175' || code === 'MOF057') ? `<span class="text-xs text-[#A47E67]">Turma ${esc(state.profile.turma || 'D')}</span>` : ''}
                   ${courseObj ? `<span class="text-xs text-[#8B6F4E]">· ${courseObj.credits ?? 'Não cad.'} créd. · ${courseObj.workloadHours ? courseObj.workloadHours + 'h' : 'CH não cad.'}</span>` : ''}
                 </div>
@@ -13679,8 +13558,15 @@ window.UFMG_QUESTIONS_MOF057 = [
               </div>
               <div class="flex flex-wrap gap-2">
                 <button onclick="state.timerState.selectedSubject='${code}'; navigate('focus')" class="px-4 py-2 rounded-xl text-white text-xs font-semibold shadow-sm" style="background:${subj.forest}">▶ Estudar no Focus Room</button>
+                ${courseObj ? `
+                  <select onchange="setCourseStatus('${courseObj.id}', this.value)" title="Status da matéria" class="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold text-[#61301A]">
+                    <option value="ativa" ${courseObj.status==='ativa' ? 'selected' : ''}>✿ Ativa</option>
+                    <option value="nao_iniciada" ${courseObj.status==='nao_iniciada' || courseObj.status==='trancada' ? 'selected' : ''}>◌ Inativa</option>
+                    <option value="concluida" ${courseObj.status==='concluida' ? 'selected' : ''}>◎ Concluída</option>
+                  </select>
+                ` : ''}
                 ${(code === 'IMA175' || code === 'MOF057') ? `<button onclick="openSubjectHub('${code === 'IMA175' ? 'MOF057' : 'IMA175'}', '${tab}')" class="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold text-[#8B6F4E]">Trocar p/ ${code === 'IMA175' ? 'Biologia Celular' : 'Anatomia'} ⇄</button>` : ''}
-                ${courseObj ? `<button onclick="openPeriodTimetableModal(${courseObj.period})" class="px-3 py-2 rounded-xl bg-[#E9F2EC] border border-[#B7CEBF] text-xs font-semibold text-[#2B4C38]">📅 Grade ${courseObj.period}º P</button>` : ''}
+                ${courseObj ? `<button onclick="openPeriodTimetableModal(${courseObj.period})" class="px-3 py-2 rounded-xl bg-[#E9F2EC] border border-[#B7CEBF] text-xs font-semibold text-[#2B4C38]">❀ Grade ${courseObj.period}º P</button>` : ''}
                 ${courseObj ? `<button onclick="openCourseModal(${courseObj.period}, '${courseObj.id}')" class="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold text-[#61301A]">Editar Matriz</button>` : ''}
               </div>
             </div>
@@ -13797,12 +13683,12 @@ window.UFMG_QUESTIONS_MOF057 = [
                   <span class="px-3 py-0.5 rounded-full text-xs font-bold ${isFailed ? 'bg-[#FCEAEA] text-[#9E2A3B] border border-[#E8B7BD]' : 'bg-[#E9F2EC] text-[#2B4C38] border border-[#B7CEBF]'}">${isFailed ? 'Reprovada (Histórico · 1ª tent.)' : 'Disciplina Concluída'}</span>
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getCourseCategoryMeta(course.category).pillClass}">${getCourseCategoryMeta(course.category).label}</span>
                   ${course.code ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#FAF8F5] border border-[#E8E3D9] text-[#61301A]">${esc(course.code)}</span>` : '<span class="text-xs text-[#A47E67] italic">Código não cadastrado</span>'}
-                  ${course.location ? `<span class="px-2.5 py-0.5 rounded-full text-xs bg-[#FAF8F5] border border-[#E8E3D9] text-[#6B706B]">📍 ${esc(course.location)}</span>` : ''}
+                  ${course.location ? `<span class="px-2.5 py-0.5 rounded-full text-xs bg-[#FAF8F5] border border-[#E8E3D9] text-[#6B706B]">・ ${esc(course.location)}</span>` : ''}
                 </div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#61301A]">${esc(course.name)}</h2>
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
-                <button onclick="openPeriodTimetableModal(${course.period})" class="px-3.5 py-2 rounded-xl bg-[#E9F2EC] border border-[#B7CEBF] text-xs font-semibold text-[#2B4C38]">📅 Grade do ${course.period}º Período</button>
+                <button onclick="openPeriodTimetableModal(${course.period})" class="px-3.5 py-2 rounded-xl bg-[#E9F2EC] border border-[#B7CEBF] text-xs font-semibold text-[#2B4C38]">❀ Grade do ${course.period}º Período</button>
                 <button onclick="openCourseModal(${course.period}, '${course.id}')" class="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold text-[#61301A]">Editar Metadados</button>
                 ${course.isRetakeHistory && course.code
                   ? `<button onclick="openSubjectHub('${esc(course.code)}')" class="px-3.5 py-2 rounded-xl bg-[#2B4C38] text-white text-xs font-semibold hover:bg-[#036149] transition">Ir para Retomada 2027/1 →</button>`
@@ -13908,14 +13794,17 @@ window.UFMG_QUESTIONS_MOF057 = [
                   <span class="px-3 py-0.5 rounded-full text-xs font-bold ${isTrancada ? 'bg-[#FCEAEA] text-[#9E2A3B]' : 'bg-[#F3EFEA] text-[#A47E67]'}">${isTrancada ? 'Trancada' : 'Não iniciada (Período Futuro)'}</span>
                   <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getCourseCategoryMeta(course.category).pillClass}">${getCourseCategoryMeta(course.category).label}</span>
                   ${course.code ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#FAF8F5] border border-[#E8E3D9] text-[#61301A]">${esc(course.code)}</span>` : '<span class="text-xs text-[#A47E67] italic">Código não cadastrado</span>'}
-                  ${course.location ? `<span class="px-2.5 py-0.5 rounded-full text-xs bg-[#FAF8F5] border border-[#E8E3D9] text-[#6B706B]">📍 ${esc(course.location)}</span>` : ''}
+                  ${course.location ? `<span class="px-2.5 py-0.5 rounded-full text-xs bg-[#FAF8F5] border border-[#E8E3D9] text-[#6B706B]">・ ${esc(course.location)}</span>` : ''}
                 </div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#61301A]">${esc(course.name)}</h2>
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
-                <button onclick="openPeriodTimetableModal(${course.period})" class="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold text-[#61301A]">📅 Grade do ${course.period}º P</button>
-                <button onclick="setCourseStatus('${course.id}', 'ativa')" class="px-4 py-2 rounded-xl bg-[#2B4C38] text-white text-xs font-semibold hover:bg-[#036149]">Ativar disciplina (cursando)</button>
-                <button onclick="setCourseStatus('${course.id}', 'concluida')" class="px-3.5 py-2 rounded-xl bg-[#F6F1EA] text-[#8B6F4E] border border-[#DFD2C0] text-xs font-semibold">Marcar como concluída</button>
+                <select onchange="setCourseStatus('${course.id}', this.value)" title="Status da matéria" class="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold text-[#61301A]">
+                  <option value="ativa" ${course.status==='ativa' ? 'selected' : ''}>✿ Ativa</option>
+                  <option value="nao_iniciada" ${course.status==='nao_iniciada' || course.status==='trancada' ? 'selected' : ''}>◌ Inativa</option>
+                  <option value="concluida" ${course.status==='concluida' ? 'selected' : ''}>◎ Concluída</option>
+                </select>
+                <button onclick="openPeriodTimetableModal(${course.period})" class="px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold text-[#61301A]">❀ Grade do ${course.period}º P</button>
               </div>
             </div>
 
@@ -14423,7 +14312,7 @@ window.UFMG_QUESTIONS_MOF057 = [
                   <button type="button" onclick="closeModal(); openCourseView('${c.id}')" class="text-left p-2.5 rounded-xl bg-[#FAF8F5] border border-[#E8E3D9] hover:border-[#2B4C38] text-xs flex items-center justify-between gap-2 transition">
                     <div class="min-w-0">
                       <p class="font-semibold text-[#61301A] truncate">${c.code ? esc(c.code) + ' · ' : ''}${esc(c.name)}</p>
-                      ${c.location ? `<p class="text-[10px] text-[#A47E67] truncate">📍 ${esc(c.location)}</p>` : ''}
+                      ${c.location ? `<p class="text-[10px] text-[#A47E67] truncate">・ ${esc(c.location)}</p>` : ''}
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-[9.5px] font-semibold shrink-0 ${catMeta.pillClass}">${catMeta.short}</span>
                   </button>
@@ -14556,7 +14445,7 @@ window.UFMG_QUESTIONS_MOF057 = [
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-[#E8E3D9] text-[10px]">
                       <div class="flex items-center gap-2.5">
-                        <button onclick="openPeriodTimetableModal(${p.number})" class="font-semibold text-[#61301A] hover:text-[#2B4C38] hover:underline">📅 Grade Horária</button>
+                        <button onclick="openPeriodTimetableModal(${p.number})" class="font-semibold text-[#61301A] hover:text-[#2B4C38] hover:underline">❀ Grade Horária</button>
                         <button onclick="openCourseModal(${p.number})" class="font-semibold text-[#2B4C38] hover:underline">+ Disciplina</button>
                       </div>
                       ${!active ? `<button onclick="togglePeriodStatus(${p.number})" class="font-semibold text-[#8D5630] hover:underline">${done ? 'Reabrir' : 'Ativar'}</button>` : '<span class="text-[#2E6B47] font-semibold">Atual</span>'}
@@ -14660,26 +14549,19 @@ window.UFMG_QUESTIONS_MOF057 = [
         <div class="space-y-5">
           <div class="flex items-start justify-between gap-3 pb-3 border-b border-dashed border-[#E6D8CE]">
             <div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${subj.pillClass}">${subj.short} · ${esc(t.group)}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${subj.pillClass}">${subj.short} ・ ${esc(t.group)}</span>
               <h3 class="font-serif text-2xl font-bold text-[#61301A] mt-1.5">${esc(t.title)}</h3>
-              <p class="text-xs text-[#A47E67] mt-0.5">Semana planejada: S${String(t.preWeek).padStart(2, '0')} · Domínio independente do checklist</p>
+              <p class="text-xs text-[#A47E67] mt-0.5">Domínio independente do checklist</p>
             </div>
             <button onclick="closeModal()" class="p-1.5 rounded-xl text-[#A47E67] hover:bg-[#FAF6F0]">✕</button>
           </div>
 
           <form onsubmit="saveTopicDetails(event, '${t.id}')" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-[#A47E67] mb-1">Nível de Domínio</label>
                 <select name="mastery" class="w-full px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs font-semibold text-[#61301A]">
                   ${Object.entries(MASTERY_LEVELS).map(([k, v]) => `<option value="${k}" ${t.mastery === k ? 'selected' : ''}>${v.label}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-[#A47E67] mb-1">Semana planejada (Pré-semestre)</label>
-                <select name="preWeek" class="w-full px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs font-semibold text-[#61301A]">
-                  <option value="0" ${!t.preWeek ? 'selected' : ''}>Sem semana fixa (Livre)</option>
-                  ${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}" ${Number(t.preWeek) === i + 1 ? 'selected' : ''}>Semana S${String(i + 1).padStart(2, '0')}</option>`).join('')}
                 </select>
               </div>
               <div>
@@ -14693,24 +14575,13 @@ window.UFMG_QUESTIONS_MOF057 = [
             </div>
 
             <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE] space-y-2">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-[#A47E67]">Checklist de Aprendizagem (4 critérios — não altera o domínio automaticamente)</p>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#A47E67]">Checklist de Aprendizagem (4 critérios)</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#61301A]">
                 <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="chkTeoria" ${t.checklist?.teoria ? 'checked' : ''} class="accent-[#2B4C38] w-4 h-4"/> 1. Estudo teórico</label>
                 <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="chkRecup" ${t.checklist?.recuperacaoAtiva ? 'checked' : ''} class="accent-[#2B4C38] w-4 h-4"/> 2. Recuperação ativa (sem consultar)</label>
                 <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="chkPratica" ${t.checklist?.pratica ? 'checked' : ''} class="accent-[#2B4C38] w-4 h-4"/> 3. Identificação prática (peças/lâminas)</label>
                 <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="chkQuestoes" ${t.checklist?.questoes ? 'checked' : ''} class="accent-[#2B4C38] w-4 h-4"/> 4. Resolução de questões</label>
               </div>
-              ${(() => {
-                const syl = getTopicSyllabusTodos(t);
-                return syl.length > 0 ? `
-                  <details class="pt-1 text-[11px] text-[#4B5853]">
-                    <summary class="cursor-pointer font-semibold text-[#8D5630] hover:underline">Conteúdo programático (${syl.filter(x=>x.done).length}/${syl.length})</summary>
-                    <ul class="mt-1 pl-4 list-disc space-y-0.5">
-                      ${syl.map(it => `<li class="${it.done ? 'line-through text-[#A47E67]' : ''}">${esc(it.text)}</li>`).join('')}
-                    </ul>
-                  </details>
-                ` : '';
-              })()}
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -14831,7 +14702,7 @@ window.UFMG_QUESTIONS_MOF057 = [
             ${imgSrc ? `
               <div class="h-44 bg-[#FAF6F0] overflow-hidden border-b border-[#E6D8CE] relative group cursor-zoom-in" onclick="openImageZoomModal('${esc(imgSrc)}', '${esc(it.name)}')">
                 <img src="${esc(imgSrc)}" alt="${esc(it.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" onerror="this.style.display='none'" />
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#61301A]/75 text-white text-[10px] font-semibold">🔍 Zoom</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#61301A]/75 text-white text-[10px] font-semibold">◎ Zoom</span>
               </div>
             ` : ''}
             <div class="p-4 space-y-2">
@@ -14894,7 +14765,7 @@ window.UFMG_QUESTIONS_MOF057 = [
               ${imgSrc ? `
                 <div class="rounded-2xl overflow-hidden border border-[#E6D8CE] bg-[#FAF6F0] max-h-80 flex items-center justify-center relative cursor-zoom-in" onclick="openImageZoomModal('${esc(imgSrc)}', 'Identificação Prática')">
                   <img src="${esc(imgSrc)}" alt="Imagem para identificação" class="max-h-80 object-contain" onerror="this.style.display='none'" />
-                  <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#61301A]/75 text-white text-[11px] font-semibold">🔍 Ampliar com Zoom</span>
+                  <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#61301A]/75 text-white text-[11px] font-semibold">◎ Ampliar com Zoom</span>
                 </div>
               ` : `
                 <div class="p-6 rounded-2xl bg-[#FAF6F0] border border-dashed border-[#E6D8CE] text-center space-y-1">
@@ -16100,7 +15971,7 @@ window.UFMG_QUESTIONS_MOF057 = [
                           <span class="text-[11px] font-semibold text-[#6B706B]">· ${esc(q.topic)}</span>
                         </div>
                         <div class="flex items-center gap-2 text-[11px] text-[#6B706B]">
-                          <button onclick="toggleQuestionFlag('${q.id}')" class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${q.flaggedForReview ? 'bg-[#FCEAEA] border-[#E5B4BC] text-[#9E2A3B]' : 'bg-[#FAF8F5] border-[#E8E3D9] text-[#6B706B]'}" title="Marcar para revisão">${q.flaggedForReview ? '★ Em revisão' : '☆ Revisar depois'}</button>
+                          <button onclick="toggleQuestionFlag('${q.id}')" class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${q.flaggedForReview ? 'bg-[#FCEAEA] border-[#E5B4BC] text-[#9E2A3B]' : 'bg-[#FAF8F5] border-[#E8E3D9] text-[#6B706B]'}" title="Marcar para revisão">${q.flaggedForReview ? '★ Em revisão' : '✧ Revisar depois'}</button>
                           <span>${esc(q.origin || '')}</span>
                           <button onclick="deleteQuestion('${q.id}')" class="text-[#6B706B] hover:text-[#9E2A3B]" title="Excluir">✕</button>
                         </div>
