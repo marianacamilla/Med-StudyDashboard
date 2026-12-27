@@ -168,8 +168,8 @@
 <body class="min-h-screen antialiased selection:bg-[#EFE5DC] selection:text-[#61301A]">
   <!-- Application Root -->
   <div class="flex min-h-screen relative">
-    <!-- Desktop Sidebar Navigation (hidden on mobile; mobile uses bottom bar) -->
-    <aside id="sidebar" class="hidden lg:flex lg:sticky top-0 left-0 z-40 h-screen w-72 bg-[#F5ECE5]/95 backdrop-blur-md border-r border-[#E6D8CE] flex-col justify-between">
+    <!-- Sidebar removed from visible layout; all screens use bottom navigation dock -->
+    <aside id="sidebar" class="hidden">
       <!-- Brand Header -->
       <div class="p-5 border-b border-[#E6D8CE]">
         <div class="flex items-center justify-between">
@@ -244,8 +244,8 @@
 
     <!-- Main Content Column -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- Top Mobile / Tablet Utility Bar (no sidebar toggle) -->
-      <header class="lg:hidden sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E6D8CE] px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Top Utility Bar (PC + Mobile) -->
+      <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#E6D8CE] px-4 lg:px-8 py-2.5 flex items-center justify-between gap-2">
         <button onclick="navigate('home')" class="flex items-center gap-2 text-left min-w-0">
           <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#EFE5DC] to-[#E9F2EC] border border-[#D6C1B4] flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
@@ -276,12 +276,12 @@
       </header>
 
       <!-- Dynamic Main View Container -->
-      <main id="mainContent" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 lg:py-8 lg:pb-8">
+      <main id="mainContent" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 pb-24 lg:py-8 lg:pb-28">
         <!-- View content rendered dynamically -->
       </main>
 
-      <!-- Mobile Bottom Navigation Bar -->
-      <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FFFDFB]/95 backdrop-blur-md border-t border-[#E6D8CE] px-2 py-1.5 flex items-center justify-around shadow-soft">
+      <!-- Bottom Navigation Dock (PC + Mobile) -->
+      <nav id="mobileBottomNav" class="fixed bottom-0 left-0 right-0 lg:bottom-4 lg:left-1/2 lg:right-auto lg:-translate-x-1/2 lg:w-full lg:max-w-lg lg:rounded-full lg:border z-30 bg-[#FFFDFB]/95 backdrop-blur-md border-t border-[#E6D8CE] px-2 py-1.5 flex items-center justify-around shadow-soft">
         <!-- Rendered dynamically by JS -->
       </nav>
     </div>
@@ -11692,8 +11692,59 @@ window.UFMG_QUESTIONS_MOF057 = [
               `;
             }).join('')}
           </div>
+
+          ${(() => {
+            const customTodos = Array.isArray(t.customTodos) ? t.customTodos : [];
+            return `
+              <div class="pt-1.5 border-t border-dashed border-[#E6D8CE] space-y-1.5">
+                ${customTodos.map(td => `
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <input type="checkbox" ${td.done ? 'checked' : ''} onchange="toggleCustomTopicTodo('${t.id}', '${td.id}')" class="w-3.5 h-3.5 accent-[#2B4C38] shrink-0 cursor-pointer" />
+                    <span class="flex-1 ${td.done ? 'line-through text-[#A47E67]' : 'text-[#61301A]'}">${esc(td.text)}</span>
+                    <button type="button" onclick="deleteCustomTopicTodo('${t.id}', '${td.id}')" class="text-[#A47E67] hover:text-[#9E2A3B] px-1" title="Remover">✕</button>
+                  </div>
+                `).join('')}
+                <form onsubmit="addCustomTopicTodo(event, '${t.id}')" class="flex items-center gap-1.5">
+                  <input type="text" name="text" required placeholder="+ Adicionar to-do..." class="flex-1 px-2.5 py-1 rounded-lg bg-[#FAF6F0] border border-[#E6D8CE] text-[11px] focus:outline-none focus:border-[#8D5630]" />
+                  <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#8D5630] text-white text-[10px] font-semibold hover:bg-[#61301A]">+</button>
+                </form>
+              </div>
+            `;
+          })()}
         </div>
       `;
+    }
+
+    function addCustomTopicTodo(e, topicId) {
+      e.preventDefault();
+      const t = state.topics.find(x => x.id === topicId);
+      if (!t) return;
+      const fd = new FormData(e.target);
+      const text = String(fd.get('text') || '').trim();
+      if (!text) return;
+      if (!Array.isArray(t.customTodos)) t.customTodos = [];
+      t.customTodos.push({ id: uid('ctd'), text, done: false });
+      saveState();
+      renderApp();
+    }
+
+    function toggleCustomTopicTodo(topicId, todoId) {
+      const t = state.topics.find(x => x.id === topicId);
+      if (!t || !Array.isArray(t.customTodos)) return;
+      const item = t.customTodos.find(x => x.id === todoId);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderApp();
+      }
+    }
+
+    function deleteCustomTopicTodo(topicId, todoId) {
+      const t = state.topics.find(x => x.id === topicId);
+      if (!t || !Array.isArray(t.customTodos)) return;
+      t.customTodos = t.customTodos.filter(x => x.id !== todoId);
+      saveState();
+      renderApp();
     }
 
     function renderSubjectExpandableModulesHTML(subjectCode) {
@@ -19208,15 +19259,29 @@ window.UFMG_QUESTIONS_MOF057 = [
       return SUPABASE_PRESET;
     }
 
+    const KEEP_LOGGED_KEY = 'study_dashboard_keep_logged_v1';
+
+    function isKeepLoggedIn() {
+      return localStorage.getItem(KEEP_LOGGED_KEY) !== 'false';
+    }
+
     function getSupabaseClient() {
       const cfg = getSupabaseConfig();
       if (!cfg.url || !cfg.anonKey || !window.supabase || typeof window.supabase.createClient !== 'function') {
         return null;
       }
-      if (!cloudSync.client || cloudSync._cfgUrl !== cfg.url || cloudSync._cfgKey !== cfg.anonKey) {
-        cloudSync.client = window.supabase.createClient(cfg.url, cfg.anonKey);
+      const keepLogged = isKeepLoggedIn();
+      if (!cloudSync.client || cloudSync._cfgUrl !== cfg.url || cloudSync._cfgKey !== cfg.anonKey || cloudSync._keepLogged !== keepLogged) {
+        cloudSync.client = window.supabase.createClient(cfg.url, cfg.anonKey, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            storage: keepLogged ? window.localStorage : window.sessionStorage,
+          },
+        });
         cloudSync._cfgUrl = cfg.url;
         cloudSync._cfgKey = cfg.anonKey;
+        cloudSync._keepLogged = keepLogged;
       }
       return cloudSync.client;
     }
@@ -19372,12 +19437,15 @@ window.UFMG_QUESTIONS_MOF057 = [
 
     async function handleSupabaseAuthSubmit(e) {
       e.preventDefault();
+      const fd = new FormData(e.target);
+      const keepLogged = fd.get('keepLogged') === 'on';
+      localStorage.setItem(KEEP_LOGGED_KEY, keepLogged ? 'true' : 'false');
+      cloudSync.client = null;
       const sb = getSupabaseClient();
       if (!sb) {
         showToast('Configure a URL e a Anon Key do Supabase primeiro.', 'warning');
         return;
       }
-      const fd = new FormData(e.target);
       const email = String(fd.get('email') || '').trim();
       const password = String(fd.get('password') || '');
       if (!email || password.length < 6) {
@@ -19499,6 +19567,10 @@ create policy "Users manage own state" on public.dashboard_states
                   <label class="block text-xs font-semibold text-[#A47E67] mb-1">Senha (mín. 6 caracteres)</label>
                   <input type="password" name="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs focus:outline-none focus:border-[#8D5630]" />
                 </div>
+                <label class="flex items-center gap-2 text-xs text-[#61301A] cursor-pointer select-none">
+                  <input type="checkbox" name="keepLogged" ${isKeepLoggedIn() ? 'checked' : ''} class="accent-[#2B4C38] w-4 h-4 rounded" />
+                  <span>Manter conectado</span>
+                </label>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-[#2B4C38] hover:bg-[#1E3628] text-white text-xs font-bold shadow-sm transition">
                   ${cloudSync.authMode === 'signup' ? 'Criar conta e sincronizar' : 'Entrar e sincronizar'}
                 </button>
