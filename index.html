@@ -428,10 +428,10 @@ window.UFMG_CURRICULUM_SEED = [
     credits: 1,
     workloadHours: 15,
     status: 'concluida',
-    finalGrade: null,
+    finalGrade: 100,
     approvalStatus: 'aprovada',
     includedInNSG: true,
-    concept: '',
+    concept: 'A',
     notes: '',
     isCoreActive: false,
     officialInfoNote: 'Disciplina concluída — preencha créditos e nota final (0 a 100) manualmente para integrar a NSG.',
@@ -448,10 +448,10 @@ window.UFMG_CURRICULUM_SEED = [
     credits: 1,
     workloadHours: 15,
     status: 'concluida',
-    finalGrade: null,
+    finalGrade: 100,
     approvalStatus: 'aprovada',
     includedInNSG: true,
-    concept: '',
+    concept: 'A',
     notes: '',
     isCoreActive: false,
     officialInfoNote: 'Disciplina concluída — preencha créditos e nota final (0 a 100) manualmente para integrar a NSG.',
@@ -468,10 +468,10 @@ window.UFMG_CURRICULUM_SEED = [
     credits: 3,
     workloadHours: 45,
     status: 'concluida',
-    finalGrade: null,
+    finalGrade: 86,
     approvalStatus: 'aprovada',
     includedInNSG: true,
-    concept: '',
+    concept: 'B',
     notes: '',
     isCoreActive: false,
     officialInfoNote: 'Disciplina concluída — preencha créditos e nota final (0 a 100) manualmente para integrar a NSG.',
@@ -488,10 +488,10 @@ window.UFMG_CURRICULUM_SEED = [
     credits: 6,
     workloadHours: 90,
     status: 'concluida',
-    finalGrade: null,
+    finalGrade: 70,
     approvalStatus: 'aprovada',
     includedInNSG: true,
-    concept: '',
+    concept: 'C',
     notes: '',
     isCoreActive: false,
     officialInfoNote: 'Disciplina concluída — preencha créditos e nota final (0 a 100) manualmente para integrar a NSG.',
@@ -508,10 +508,10 @@ window.UFMG_CURRICULUM_SEED = [
     credits: 4,
     workloadHours: 60,
     status: 'concluida',
-    finalGrade: null,
+    finalGrade: 83,
     approvalStatus: 'aprovada',
     includedInNSG: true,
-    concept: '',
+    concept: 'B',
     notes: '',
     isCoreActive: false,
     officialInfoNote: 'Disciplina concluída — preencha créditos e nota final (0 a 100) manualmente para integrar a NSG.',
@@ -528,10 +528,10 @@ window.UFMG_CURRICULUM_SEED = [
     credits: 3,
     workloadHours: 45,
     status: 'concluida',
-    finalGrade: null,
+    finalGrade: 87,
     approvalStatus: 'aprovada',
     includedInNSG: true,
-    concept: '',
+    concept: 'B',
     notes: '',
     isCoreActive: false,
     officialInfoNote: 'Disciplina concluída — preencha créditos e nota final (0 a 100) manualmente para integrar a NSG.',
@@ -7311,7 +7311,7 @@ window.UFMG_QUESTIONS_MOF057 = [
        ========================================================================= */
 
     const STORAGE_KEY = 'study_dashboard_med_ufmg_v2';
-    const SCHEMA_VERSION = 14;
+    const SCHEMA_VERSION = 15;
 
     /* -------------------- Utility Functions -------------------- */
     function esc(str) {
@@ -9526,6 +9526,27 @@ window.UFMG_QUESTIONS_MOF057 = [
       if (oldVersion < 14) {
         merged.profile.turma = 'D';
       }
+      if (oldVersion < 15) {
+        const grades2026_2 = {
+          MED143: { finalGrade: 100, concept: 'A', credits: 1, workloadHours: 15 },
+          MED144: { finalGrade: 100, concept: 'A', credits: 1, workloadHours: 15 },
+          MPS118: { finalGrade: 86, concept: 'B', credits: 3, workloadHours: 45 },
+          BIQ119: { finalGrade: 70, concept: 'C', credits: 6, workloadHours: 90 },
+          GEE060: { finalGrade: 83, concept: 'B', credits: 4, workloadHours: 60 },
+          MOF611: { finalGrade: 87, concept: 'B', credits: 3, workloadHours: 45 },
+          IMA175_HIST: { finalGrade: 55, concept: 'E', credits: 6, workloadHours: 90 },
+          MOF057_HIST: { finalGrade: 55, concept: 'E', credits: 4, workloadHours: 60 },
+        };
+        merged.courses.forEach(c => {
+          const patch = grades2026_2[c.id];
+          if (patch) {
+            if (c.finalGrade === null || c.finalGrade === '') c.finalGrade = patch.finalGrade;
+            if (!c.concept) c.concept = patch.concept;
+            if (!c.credits) c.credits = patch.credits;
+            if (!c.workloadHours) c.workloadHours = patch.workloadHours;
+          }
+        });
+      }
       if (!Array.isArray(merged.grades)) merged.grades = [];
       if (!Array.isArray(merged.weeklyReviews)) merged.weeklyReviews = [];
       if (!Array.isArray(merged.journal)) merged.journal = [];
@@ -10647,6 +10668,17 @@ window.UFMG_QUESTIONS_MOF057 = [
       return { periods, validCount: valid.length, averageNSG: avg, below50Count };
     }
 
+    function gradeToUFMGConcept(finalGrade) {
+      if (finalGrade === null || finalGrade === '' || finalGrade === undefined || isNaN(Number(finalGrade))) return '';
+      const g = Number(finalGrade);
+      if (g >= 90) return 'A';
+      if (g >= 80) return 'B';
+      if (g >= 70) return 'C';
+      if (g >= 60) return 'D';
+      if (g >= 40) return 'E';
+      return 'F';
+    }
+
     function calculateSemesterRSG(courses = state.courses, termKey = '1_anterior', conceptOverridesMap = null) {
       const mapVals = window.RSG_CONCEPT_VALUES || { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 };
       const tid = normalizeAcademicTermKey(termKey, '1_anterior');
@@ -10660,15 +10692,18 @@ window.UFMG_QUESTIONS_MOF057 = [
       semCourses.forEach(orig => {
         const ov = conceptOverridesMap && conceptOverridesMap[orig.id] ? conceptOverridesMap[orig.id] : null;
         const c = ov ? { ...orig, ...ov } : orig;
-        if (c.status === 'trancada' || c.approvalStatus === 'trancada' || c.approvalStatus === 'dispensada' || c.includedInNSG === false) {
+        if (c.status === 'trancada' || c.approvalStatus === 'trancada' || c.approvalStatus === 'dispensada') {
           return;
         }
         const cr = Number(c.credits);
-        const val = mapVals[String(c.concept || '').toUpperCase()];
+        const rawOvConcept = ov && ov.concept ? String(ov.concept).toUpperCase() : '';
+        const autoConcept = gradeToUFMGConcept(c.finalGrade);
+        const conceptLetter = rawOvConcept || autoConcept || String(c.concept || '').toUpperCase();
+        const val = mapVals[conceptLetter];
         if (val !== undefined && cr > 0) {
           weightedSum += val * cr;
           totalCredits += cr;
-          countedCourses.push({ ...c, conceptValue: val, credits: cr });
+          countedCourses.push({ ...c, effectiveConcept: conceptLetter, conceptValue: val, credits: cr });
         } else {
           pendingCourses.push(c);
         }
@@ -16657,15 +16692,19 @@ window.UFMG_QUESTIONS_MOF057 = [
                   <tbody class="divide-y divide-[#F2ECE3]">
                     ${rsgCourses.map(c => {
                       const simC = simConceptOverrides[c.id] || '';
+                      const autoC = gradeToUFMGConcept(c.finalGrade);
+                      const effC = autoC || c.concept || '';
                       return `
                         <tr>
                           <td class="py-2 pr-2 font-semibold text-[#61301A]">${esc(c.short || c.name)}</td>
                           <td class="py-2 pr-2">${c.credits ?? 'Não cad.'}</td>
                           <td class="py-2 pr-2">
-                            <select onchange="updateCourseField('${c.id}', 'concept', this.value)" class="px-2 py-1 rounded-lg bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold">
-                              <option value="" ${!c.concept ? 'selected' : ''}>—</option>
-                              ${['A','B','C','D','E','F'].map(k => `<option value="${k}" ${c.concept === k ? 'selected' : ''}>${k} (${(window.RSG_CONCEPT_VALUES||{A:5,B:4,C:3,D:2,E:1,F:0})[k]})</option>`).join('')}
-                            </select>
+                            ${autoC
+                              ? `<span class="px-2.5 py-1 rounded-lg bg-[#E9F2EC] border border-[#B7CEBF] text-xs font-bold text-[#2B4C38]" title="Calculado automaticamente pela nota ${c.finalGrade}">${autoC} (${(window.RSG_CONCEPT_VALUES||{A:5,B:4,C:3,D:2,E:1,F:0})[autoC]}) · auto</span>`
+                              : `<select onchange="updateCourseField('${c.id}', 'concept', this.value)" class="px-2 py-1 rounded-lg bg-[#FAF8F5] border border-[#E8E3D9] text-xs font-semibold">
+                                  <option value="" ${!effC ? 'selected' : ''}>—</option>
+                                  ${['A','B','C','D','E','F'].map(k => `<option value="${k}" ${effC === k ? 'selected' : ''}>${k} (${(window.RSG_CONCEPT_VALUES||{A:5,B:4,C:3,D:2,E:1,F:0})[k]})</option>`).join('')}
+                                </select>`}
                           </td>
                           <td class="py-2">
                             <select onchange="setSimConceptOverride('${c.id}', this.value)" class="px-2 py-1 rounded-lg bg-[#F5ECE5] border border-[#D6C1B4] text-xs font-semibold text-[#61301A]">
