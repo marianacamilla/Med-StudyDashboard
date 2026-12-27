@@ -9781,12 +9781,14 @@ window.UFMG_QUESTIONS_MOF057 = [
         else if (isHoliday) cls = 'bg-[#FAF6F0] text-[#A47E67] border-[#E6D8CE]';
 
         cells += `
-          <button onclick="selectHomeDate('${iso}')" class="h-9 rounded-xl border text-xs flex flex-col items-center justify-center relative transition ${cls}" title="${formatDateBR(iso)}">
-            <span>${d}</span>
-            <span class="flex items-center gap-0.5 h-1.5 mt-0.5">
-              ${hasExam ? `<i class="w-1 h-1 rounded-full ${isSel ? 'bg-white' : 'bg-[#9E2A3B]'}"></i>` : ''}
-              ${hasTasks ? `<i class="w-1 h-1 rounded-full ${isSel ? 'bg-white' : 'bg-[#2E6B47]'}"></i>` : ''}
-            </span>
+          <button onclick="selectHomeDate('${iso}')" class="w-9 h-9 mx-auto rounded-full border text-xs flex flex-col items-center justify-center relative transition ${cls}" title="${formatDateBR(iso)}">
+            <span class="leading-none">${d}</span>
+            ${(hasExam || hasTasks) ? `
+              <span class="flex items-center gap-0.5 mt-0.5">
+                ${hasExam ? `<i class="w-1 h-1 rounded-full ${isSel ? 'bg-white' : 'bg-[#9E2A3B]'}"></i>` : ''}
+                ${hasTasks ? `<i class="w-1 h-1 rounded-full ${isSel ? 'bg-white' : 'bg-[#2E6B47]'}"></i>` : ''}
+              </span>
+            ` : ''}
           </button>
         `;
       }
@@ -11909,11 +11911,9 @@ window.UFMG_QUESTIONS_MOF057 = [
         <div class="space-y-6 animate-view">
           <!-- 1. HERO SECTION -->
           <section class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] overflow-hidden shadow-soft">
-            <div class="relative h-36 sm:h-44 w-full bg-[#EFE5DC]">
-              ${coverSrc
-                ? `<img src="${esc(coverSrc)}" alt="Capa personalizada" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
-                : defaultHeroCoverSVG()
-              }
+            <div class="relative h-40 sm:h-52 w-full bg-[#EFE5DC] overflow-hidden">
+              <img src="${esc(coverSrc || './cover-bambi.png')}" alt="Capa Bambi" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" />
+              <div style="display:none" class="w-full h-full">${defaultHeroCoverSVG()}</div>
               <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
                 <button onclick="openCoverModal()" class="px-3 py-1.5 rounded-full bg-[#FFFDFB]/90 backdrop-blur-sm border border-[#E6D8CE] text-xs font-medium text-[#8D5630] hover:bg-[#EFE5DC] shadow-sm transition flex items-center gap-1.5">
                   ✦ Personalizar capa
@@ -11944,10 +11944,10 @@ window.UFMG_QUESTIONS_MOF057 = [
           ${renderHomeActiveCoursesSection()}
 
           <!-- 3. STUDY TIMER + MINI CALENDÁRIO -->
-          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div class="lg:col-span-5">
               <!-- Study Timer Livre -->
-              <div class="bg-gradient-to-b from-[#F5ECE5] to-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-5 shadow-soft h-full flex flex-col justify-between">
+              <div class="bg-gradient-to-b from-[#F5ECE5] to-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-6 shadow-soft h-full flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-3">
                   <div>
                     <p class="text-[11px] uppercase tracking-[0.15em] text-[#A47E67] font-semibold">Study Timer</p>
@@ -11955,20 +11955,20 @@ window.UFMG_QUESTIONS_MOF057 = [
                   </div>
                   <button onclick="navigate('focus')" class="text-xs font-semibold text-[#8D5630] hover:underline">Focus Room →</button>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5 mb-3">
+                <div class="grid grid-cols-2 gap-1.5">
                   ${[
                     { id: 'timer', label: `Timer (${ts.timerMin || 45}m)` },
                     { id: 'countup', label: 'Crescente' },
                   ].map(tab => `
-                    <button onclick="setTimerMode('${tab.id}')" class="py-1 px-2 rounded-full text-[11px] font-semibold border ${ts.mode === tab.id ? 'bg-[#8D5630] text-white border-[#8D5630]' : 'bg-[#FFFDFB] text-[#A47E67] border-[#E6D8CE]'}">${tab.label}</button>
+                    <button onclick="setTimerMode('${tab.id}')" class="py-1.5 px-3 rounded-full text-[11px] font-semibold border transition ${ts.mode === tab.id ? 'bg-[#8D5630] text-white border-[#8D5630] shadow-sm' : 'bg-[#FFFDFB] text-[#A47E67] border-[#E6D8CE] hover:border-[#D6C1B4]'}">${tab.label}</button>
                   `).join('')}
                 </div>
-                <div class="text-center py-2">
-                  <div data-timer-clock class="font-display text-5xl font-bold tracking-tight text-[#61301A] tabular-nums">${formatClock(displaySec)}</div>
-                  <p class="text-[11px] text-[#A47E67] mt-1">${getSubjectMeta(ts.selectedSubject)?.short || 'Estudo'} ・ Hoje: ${formatMinutes(focusStats.focusMin)}</p>
-                  <div class="flex items-center justify-center gap-3 mt-4">
-                    <button onclick="resetTimer()" title="Reiniciar" class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#E6D8CE] text-[#A47E67] hover:text-[#8D5630] flex items-center justify-center">↺</button>
-                    <button onclick="toggleTimerRun()" title="${ts.running ? 'Pausar' : 'Iniciar'}" class="w-12 h-12 rounded-full bg-[#8D5630] text-white flex items-center justify-center shadow-md">${ts.running ? '❚❚' : '▶'}</button>
+                <div class="flex-1 flex flex-col items-center justify-center py-5 text-center">
+                  <div data-timer-clock class="font-display text-6xl font-bold tracking-tight text-[#61301A] tabular-nums">${formatClock(displaySec)}</div>
+                  <p class="text-xs text-[#A47E67] mt-2">${getSubjectMeta(ts.selectedSubject)?.short || 'Estudo'} ・ Hoje: <strong class="text-[#2B4C38]">${formatMinutes(focusStats.focusMin)}</strong></p>
+                  <div class="flex items-center justify-center gap-3.5 mt-5">
+                    <button onclick="resetTimer()" title="Reiniciar" class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#E6D8CE] text-[#A47E67] hover:text-[#8D5630] flex items-center justify-center transition">↺</button>
+                    <button onclick="toggleTimerRun()" title="${ts.running ? 'Pausar' : 'Iniciar'}" class="w-14 h-14 rounded-full bg-[#8D5630] hover:bg-[#61301A] text-white text-base flex items-center justify-center shadow-md transition">${ts.running ? '❚❚' : '▶'}</button>
                     <button onclick="finishAndLogTimer(true)" ${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'disabled' : ''} title="${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'Inicie a sessão para registrar' : 'Registrar sessão'}" class="w-10 h-10 rounded-full bg-[#FFFDFB] border border-[#E6D8CE] text-[#2B4C38] flex items-center justify-center transition ${!(ts.running || (ts.elapsedBeforePauseSec || 0) > 0) ? 'opacity-45 cursor-not-allowed pointer-events-none' : 'hover:bg-[#E9F2EC]'}">✿</button>
                   </div>
                 </div>
@@ -11976,7 +11976,7 @@ window.UFMG_QUESTIONS_MOF057 = [
             </div>
 
             <div class="lg:col-span-7">
-              <div class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-5 shadow-soft">
+              <div class="bg-[#FFFDFB] border border-[#E6D8CE] rounded-[28px] p-6 shadow-soft h-full">
                 ${renderMiniCalendar()}
               </div>
             </div>
