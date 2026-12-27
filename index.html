@@ -11589,20 +11589,18 @@ window.UFMG_QUESTIONS_MOF057 = [
 
     function svgStudyMascot() {
       return `<svg class="w-28 h-28 mx-auto drop-shadow-sm" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="60" cy="60" r="52" fill="#EFE5DC" fill-opacity="0.55" stroke="#E6D8CE" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <path d="M26 76C20 62 24 44 38 36C36 52 34 65 26 76Z" fill="#B7CEBF" fill-opacity="0.55" stroke="#6B8163" stroke-width="1.4"/>
-        <path d="M94 76C100 62 96 44 82 36C84 52 86 65 94 76Z" fill="#B7CEBF" fill-opacity="0.45" stroke="#6B8163" stroke-width="1.4"/>
-        <path d="M26 78C38 72 52 74 60 80C68 74 82 72 94 78V94C82 88 68 90 60 96C52 90 38 88 26 94V78Z" fill="#FFFDFB" stroke="#A47E67" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="M60 80V96" stroke="#A47E67" stroke-width="1.5"/>
-        <path d="M34 82H52M34 87H49M68 82H86M71 87H86" stroke="#D6C1B4" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M44 50H76V62C76 70.8 68.8 77 60 77C51.2 77 44 70.8 44 62V50Z" fill="#FFFDFB" stroke="#8D5630" stroke-width="1.7"/>
-        <path d="M76 54H81C84.5 54 86.5 56.5 86.5 59.5C86.5 62.5 84.5 65 81 65H76" stroke="#8D5630" stroke-width="1.7"/>
-        <ellipse cx="60" cy="50" rx="16" ry="3.5" fill="#EFE5DC" stroke="#8D5630" stroke-width="1.4"/>
-        <path d="M54 41C52 37 56 34 54 30" stroke="#D6C1B4" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M65 39C63 35 67 32 65 28" stroke="#B7CEBF" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="60" cy="63" r="2.2" fill="#D6C1B4"/>
-        <path d="M58 63C54 59 51 61 52 64.5C53 67 56.5 65 58 63Z" fill="#EFE5DC" stroke="#8D5630" stroke-width="1.1"/>
-        <path d="M62 63C66 59 69 61 68 64.5C67 67 63.5 65 62 63Z" fill="#EFE5DC" stroke="#8D5630" stroke-width="1.1"/>
+        <circle cx="60" cy="60" r="52" fill="#EFE5DC" fill-opacity="0.55" stroke="#D6C1B4" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M24 72C18 60 22 45 33 38C32 51 30 62 24 72Z" fill="#B7CEBF" fill-opacity="0.65" stroke="#2B4C38" stroke-width="1.3"/>
+        <path d="M96 72C102 60 98 45 87 38C88 51 90 62 96 72Z" fill="#B7CEBF" fill-opacity="0.55" stroke="#2B4C38" stroke-width="1.3"/>
+        <path d="M41 24L47 41C40 47 36 58 36 70C36 86 45 94 60 94C75 94 84 86 84 70C84 58 80 47 73 41L79 24L67 35C63 33.8 57 33.8 53 35L41 24Z" fill="#A47E67" stroke="#61301A" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="60" cy="70" rx="16.5" ry="18" fill="#FAF6F0"/>
+        <circle cx="50" cy="48" r="3.6" fill="#FFFDFB" stroke="#61301A" stroke-width="1.4"/>
+        <circle cx="70" cy="48" r="3.6" fill="#FFFDFB" stroke="#61301A" stroke-width="1.4"/>
+        <circle cx="50" cy="48" r="1.6" fill="#61301A"/>
+        <circle cx="70" cy="48" r="1.6" fill="#61301A"/>
+        <ellipse cx="60" cy="51.5" rx="3" ry="1.6" fill="#61301A"/>
+        <path d="M32 52H42M31 56H42M78 52H88M78 56H89" stroke="#61301A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M51 62L54.5 59L58 62M62 62L65.5 59L69 62M56.5 69L60 66L63.5 69" stroke="#8D5630" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
     }
 
@@ -19004,19 +19002,13 @@ window.UFMG_QUESTIONS_MOF057 = [
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label class="block text-xs font-semibold text-[#A47E67] mb-1">Seu nome na saudação</label><input type="text" name="name" value="${esc(p.name)}" required class="w-full px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs"/></div>
               <div><label class="block text-xs font-semibold text-[#A47E67] mb-1">Início do Semestre 2027/1</label><input type="date" name="semesterStartDate" value="${esc(p.semesterStartDate)}" required class="w-full px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs"/></div>
-              <div><label class="block text-xs font-semibold text-[#A47E67] mb-1">Duração padrão Timer Anki (min)</label><input type="number" min="5" max="120" name="ankiDailyMinutes" value="${p.ankiDailyMinutes}" required class="w-full px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs"/></div>
-              <div>
-                <label class="block text-xs font-semibold text-[#A47E67] mb-1">Turma Anatomia (IMA175)</label>
-                <select name="turma" class="w-full px-3 py-2 rounded-xl bg-[#FAF6F0] border border-[#E6D8CE] text-xs font-semibold">
-                  <option value="D" ${p.turma === 'D' ? 'selected' : ''}>Turma D — C/D (P2 MMII · P3 MMSS)</option>
-                  <option value="C" ${p.turma === 'C' ? 'selected' : ''}>Turma C — C/D (P2 MMII · P3 MMSS)</option>
-                  <option value="AB" ${p.turma === 'AB' ? 'selected' : ''}>Turma A / B (P2 MMSS · P3 MMII)</option>
-                </select>
-              </div>
             </div>
-            <div class="flex justify-end gap-2 pt-2">
-              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-[#E6D8CE] text-xs font-semibold text-[#A47E67]">Cancelar</button>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-[#2B4C38] text-white text-xs font-semibold">Salvar Preferências</button>
+            <div class="flex items-center justify-between pt-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF6F0] border border-[#E6D8CE] text-[#8D5630]">Turma D · Fixa</span>
+              <div class="flex gap-2">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-[#E6D8CE] text-xs font-semibold text-[#A47E67]">Cancelar</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-[#2B4C38] text-white text-xs font-semibold">Salvar Preferências</button>
+              </div>
             </div>
           </form>
         </div>
@@ -19029,13 +19021,7 @@ window.UFMG_QUESTIONS_MOF057 = [
       const p = state.profile;
       p.name = fd.get('name').trim() || 'Futura Médica';
       p.semesterStartDate = fd.get('semesterStartDate');
-      p.ankiDailyMinutes = Math.max(5, parseInt(fd.get('ankiDailyMinutes'), 10) || 20);
-      state.timerState.ankiMin = p.ankiDailyMinutes;
-      if (state.timerState.mode === 'anki' && !state.timerState.running) {
-        state.timerState.targetSec = p.ankiDailyMinutes * 60;
-      }
-      const newTurma = fd.get('turma');
-      if (newTurma !== p.turma) switchTurma(newTurma, true);
+      p.turma = 'D';
       saveState();
       closeModal();
       showToast('Preferências atualizadas!', 'success');
