@@ -19464,7 +19464,6 @@ create policy "Users manage own state" on public.dashboard_states
               <div class="flex flex-wrap gap-2">
                 <button type="button" onclick="syncPullFromCloud(true)" class="px-3.5 py-2 rounded-xl bg-[#2B4C38] text-white text-xs font-semibold hover:bg-[#1E3628]">↻ Sincronizar agora</button>
                 <button type="button" onclick="syncPushToCloud(false)" class="px-3.5 py-2 rounded-xl bg-[#FFFDFB] border border-[#B7CEBF] text-[#2B4C38] text-xs font-semibold">↑ Enviar dados locais</button>
-                ${hasCfg ? `<button type="button" onclick="copyMobileSyncLink()" class="px-3.5 py-2 rounded-xl bg-[#F5ECE5] border border-[#D6C1B4] text-[#61301A] text-xs font-semibold">📱 Link p/ Celular</button>` : ''}
                 <button type="button" onclick="signOutSupabase()" class="ml-auto px-3.5 py-2 rounded-xl bg-[#FCEAEA] text-[#9E2A3B] text-xs font-semibold">Sair da conta</button>
               </div>
             </div>
@@ -19489,26 +19488,6 @@ create policy "Users manage own state" on public.dashboard_states
               </form>
             </div>
           `}
-
-          <details ${!hasCfg ? 'open' : ''} class="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E6D8CE] space-y-3 text-xs">
-            <summary class="cursor-pointer font-bold text-[#61301A]">Configurar projeto Supabase (1x para PC + Celular)</summary>
-            <p class="text-[11px] text-[#A47E67] leading-relaxed">
-              1. Crie um projeto gratuito em <strong>supabase.com</strong>.<br/>
-              2. No <strong>SQL Editor</strong> do Supabase, execute a tabela abaixo (<button type="button" onclick="copySupabaseSql()" class="text-[#2B4C38] font-bold underline">Copiar SQL</button>).<br/>
-              3. Em <strong>Project Settings → API</strong>, cole a <em>Project URL</em> e a <em>anon public key</em> abaixo (use os mesmos dados no PC e no celular).
-            </p>
-            <form onsubmit="saveSupabaseConfig(event)" class="space-y-2.5">
-              <div>
-                <label class="block text-[10px] font-bold uppercase text-[#A47E67] mb-1">Supabase Project URL</label>
-                <input type="url" name="sbUrl" required value="${esc(cfg.url || '')}" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-xl bg-[#FFFDFB] border border-[#E6D8CE] text-xs" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold uppercase text-[#A47E67] mb-1">Supabase Anon Key</label>
-                <input type="text" name="sbKey" required value="${esc(cfg.anonKey || '')}" placeholder="eyJhbGciOi..." class="w-full px-3 py-2 rounded-xl bg-[#FFFDFB] border border-[#E6D8CE] text-xs font-mono" />
-              </div>
-              <button type="submit" class="px-4 py-2 rounded-xl bg-[#8D5630] text-white text-xs font-semibold hover:bg-[#61301A]">Salvar configuração</button>
-            </form>
-          </details>
         </div>
       `, 'max-w-lg');
     }
