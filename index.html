@@ -9520,7 +9520,7 @@ window.UFMG_QUESTIONS_MOF057 = [
       if (!['month', 'week'].includes(merged.ui.calendarSubView)) merged.ui.calendarSubView = 'month';
       if (!merged.ui.calWeekStartISO) merged.ui.calWeekStartISO = getStartOfWeekISO(todayISO());
       if (['revisions', 'anki', 'journal', 'milestones', 'questions', 'weekly_review'].includes(merged.ui.currentView)) merged.ui.currentView = 'home';
-      if (merged.ui.subjectTab === 'flashcards' || merged.ui.subjectTab === 'questions_time') merged.ui.subjectTab = 'overview';
+      if (['flashcards', 'questions_time', 'summaries'].includes(merged.ui.subjectTab)) merged.ui.subjectTab = 'overview';
       if (oldVersion < 14) {
         merged.profile.turma = 'D';
       }
@@ -13320,7 +13320,6 @@ window.UFMG_QUESTIONS_MOF057 = [
 
       const subTabs = [
         { id: 'overview', label: `Tópicos & Domínio (${topics.length})` },
-        { id: 'summaries', label: `Meus Resumos (${subjSummaries.length})` },
         { id: 'drive', label: `Drive & Listas sem data (${subjDriveLists.length + subjDriveRes.length})` },
         { id: 'links', label: `Links Úteis & Referências (${subjLinks.length})` },
         { id: 'time', label: `Tempo de Estudo (${subjSessions.length})` },
@@ -13328,7 +13327,7 @@ window.UFMG_QUESTIONS_MOF057 = [
 
       let tabBody = '';
 
-      if (tab === 'overview') {
+      if (tab === 'overview' || tab === 'summaries') {
         tabBody = (code === 'IMA175' || code === 'MOF057')
           ? `<div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
